@@ -15,6 +15,10 @@ function phone(name) {
 }
 
 (async () => {
+  // never match fake phones with real people: refuse if anyone is online
+  const health = URL.replace(/^ws/, 'http').replace(/\/ws$/, '/health');
+  const online = await fetch(health).then(r => r.json()).then(j => j.online).catch(() => 0);
+  if (online > 0 && !process.env.FORCE) { console.log(`skipped: ${online} real people are online at ${health} (FORCE=1 to run anyway)`); process.exit(0); }
   const a = phone('Ana'), b = phone('Ben');
   await Promise.all([a.open, b.open]);
   await a.next('hi'); await b.next('hi');
