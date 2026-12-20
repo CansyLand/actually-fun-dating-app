@@ -2,8 +2,10 @@
 // Usage: start the server, then `npm test` (or URL=ws://host/ws npm test)
 const WebSocket = require('ws');
 const URL = process.env.URL || `ws://127.0.0.1:${process.env.PORT || 3000}/ws`;
+const crypto = require('crypto');
+const newUid = () => crypto.randomBytes(12).toString('hex');
 const fail = m => { console.error('FAIL:', m); process.exit(1); };
-setTimeout(() => fail('timeout'), 8000);
+setTimeout(() => fail('timeout'), 10000);
 
 function phone(name) {
   const ws = new WebSocket(URL), inbox = [];
@@ -11,7 +13,7 @@ function phone(name) {
   ws.on('message', d => { const m = JSON.parse(d); inbox.push(m); [...waiters].forEach(w => w()); });
   const next = t => new Promise(r => { const chk = () => { const i = inbox.findIndex(m => m.t === t); if (i >= 0) { waiters.splice(waiters.indexOf(chk), 1); r(inbox.splice(i, 1)[0]); } }; waiters.push(chk); chk(); });
   const send = m => ws.send(JSON.stringify(m));
-  return { ws, next, send, open: new Promise(r => ws.on('open', r)), name };
+  return { ws, next, send, open: new Promise(r => ws.on('open', r)), name, uid: newUid() };
 }
 
 (async () => {
@@ -22,8 +24,8 @@ function phone(name) {
   const a = phone('Ana'), b = phone('Ben');
   await Promise.all([a.open, b.open]);
   await a.next('hi'); await b.next('hi');
-  a.send({ t: 'join', name: 'Ana', paper: '#d9ebdf', kiez: 'Altona', portrait: [] });
-  b.send({ t: 'join', name: 'Ben', paper: '#f5dcd6', kiez: 'Schanze', portrait: [] });
+  a.send({ t: 'join', uid: a.uid, name: 'Ana', paper: '#d9ebdf', kiez: 'Altona', portrait: [] });
+  b.send({ t: 'join', uid: b.uid, name: 'Ben', paper: '#f5dcd6', kiez: 'Schanze', portrait: [] });
   a.send({ t: 'look', doodle: [{ c: '#2b2622', pts: [[10, 10], [50, 50]] }] });
   await a.next('waiting');
   b.send({ t: 'look', doodle: [] });
@@ -50,6 +52,12 @@ function phone(name) {
   a.send({ t: 'again' }); b.send({ t: 'again' });
   await Promise.all([a.next('matched'), b.next('matched')]);
   console.log('ok  both said "draw again" → new canvas');
+  for (let fa = await a.next('friends'); !fa.list.some(f => f.uid === b.uid); fa = await a.next('friends'));
+  console.log('ok  they are in each other\'s Chats');
+
+  b.send({ t: 'gift', pack: 'hamburg', note: 'for you' });
+  const gi = await a.next('gift'); if (gi.pack !== 'hamburg' || gi.from !== 'Ben') fail('gift');
+  console.log('ok  a gifted sticker pack arrives');
 
   // one says "let it be": the other one hears it right away instead of waiting forever
   a.send({ t: 'leave' }); await b.next('ended');
@@ -60,9 +68,18 @@ function phone(name) {
   // asking after the other already moved on gets an answer at once
   b.send({ t: 'again' }); await b.next('again-no');
   console.log('ok  "draw again" after the other left answers immediately');
+  // friends can message each other, also off the canvas
+  a.send({ t: 'dm', to: b.uid, text: 'hey ben' });
+  await a.next('dm'); // the sender's own copy
+  const dm = await b.next('dm'); if (dm.msg.text !== 'hey ben' || dm.msg.from !== 'them') fail('dm');
+  b.send({ t: 'dm', to: a.uid, doodle: [{ c: '#2b2622', pts: [[1, 1], [9, 9]] }] }); const dd = await a.next('dm'); if (!dd.msg.doodle) fail('doodle dm');
+  b.send({ t: 'thread', with: a.uid }); const th = await b.next('thread'); if (th.msgs.length !== 2) fail('thread');
+  console.log('ok  chats with text and doodles are kept');
+  // stop looking: you are out of the queue
+  b.send({ t: 'look', doodle: [] }); await b.next('waiting'); b.send({ t: 'stop' });
   // a dropped connection ends the session for the other phone
   const cl = phone('Cleo'); await cl.open; await cl.next('hi');
-  cl.send({ t: 'join', name: 'Cleo' });
+  cl.send({ t: 'join', uid: cl.uid, name: 'Cleo' });
   a.send({ t: 'look', doodle: [] }); await a.next('waiting');
   cl.send({ t: 'look', doodle: [] }); await Promise.all([a.next('matched'), cl.next('matched')]);
   cl.ws.close(); const g = await a.next('ended'); if (g.reason !== 'gone') fail('disconnect not noticed');

@@ -21,7 +21,7 @@ APP_DIR=$HOME_DIR/app
 echo "== user"
 id "$APP_USER" >/dev/null 2>&1 || useradd --create-home --shell /bin/bash "$APP_USER"
 chmod 750 "$HOME_DIR"
-install -d -o "$APP_USER" -g "$APP_USER" "$HOME_DIR/logs"
+install -d -o "$APP_USER" -g "$APP_USER" "$HOME_DIR/logs" "$HOME_DIR/data"
 
 echo "== code"
 if [ -d "$APP_DIR/.git" ]; then sudo -u "$APP_USER" git -C "$APP_DIR" pull --ff-only
@@ -43,6 +43,7 @@ WorkingDirectory=$APP_DIR/app
 Environment=NODE_ENV=production
 Environment=PORT=$PORT
 Environment=HOST=127.0.0.1
+Environment=DATA_DIR=$HOME_DIR/data
 ExecStart=/usr/bin/node $APP_DIR/app/server.js
 Restart=always
 RestartSec=5
@@ -57,7 +58,7 @@ ProtectSystem=strict
 ProtectKernelTunables=true
 RestrictSUIDSGID=true
 LockPersonality=true
-ReadWritePaths=$HOME_DIR/logs
+ReadWritePaths=$HOME_DIR/logs $HOME_DIR/data
 
 [Install]
 WantedBy=multi-user.target

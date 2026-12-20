@@ -11,14 +11,19 @@ This repo has two parts:
 
 ## What works in the prototype
 
-- Sign up in about 20 seconds: first name, Kiez, paper color, a 15-second self-portrait.
-- Doodle while you wait for a match. The person you match with sees your doodle first, then it fades.
-- One shared canvas with both paper colors blended, live strokes and cursor, 5 pens, undo, stickers, shared prompts, chat with sketchy bubbles.
-- Pen down, "draw again" (only if both say yes), leave and block, report.
-- A timelapse of the canvas, plus a 1080×1920 image to share in Stories.
-- Invite a friend: "Invite a friend to this canvas" sends a link that puts you both on the same canvas.
+The whole app as designed, working on real phones. Only payments and Spotify are simulated.
 
-Not in it yet: voice calls, Spotify, accounts, the sketchbook, payments. Nothing is stored on the server: matches and canvases live in memory and are gone after a restart.
+- **Onboarding:** trace a line to start, birth year and who you want to meet, Kiez on a map (with live counts), paper color, a 15-second self-portrait, one photo with your name on it (the photo is optional), your anthem and what you make.
+- **Live (home):** who is online, friends who are online right now, gifts you got, "Pencil me in" and "Invite a friend". Bottom menu: Live, Sketchbook, Chats, Me.
+- **Matching:** doodle while you wait, ✕ to stop. Preferences count, but while few people are testing you meet anyone after about 12 seconds.
+- **Canvas:** both papers blended, live strokes and cursor, undo, prompts, chat, a CD with the shared track (one of your anthems), sticker packs, 4 extra colors behind the paywall. The other person's photo starts blurry and clears up over 4 minutes.
+- **Pen down:** "Draw again 💘" (only if both say yes) makes you friends. "Let it be" goes home. "Find someone new" goes straight back to matching. Timelapse and a 1080×1920 image for Stories.
+- **Chats:** everyone you both said "draw again" to: text and doodle messages, online status, "Draw with them now" (they get a ping).
+- **Me:** profile, stats, go invisible, who you want to meet, edit every onboarding step, plan, community rules, delete profile.
+- **Safety:** block, report (with reasons, optionally block too). Reports go to the server log.
+- **Simulated:** purchases (a confirmation, nothing is charged) and Spotify (you pick from 6 tracks, there is no audio).
+
+Profiles, friends, chats and unlocks are kept in `app/data/store.json` on the server (`DATA_DIR`). The sketchbook stays on the phone. One profile per browser; there is no login yet.
 
 ## Run it locally
 

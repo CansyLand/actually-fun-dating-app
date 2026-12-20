@@ -21,39 +21,176 @@
   <filter id="rough-a"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
   <filter id="rough-b"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
   <filter id="rough-c"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <symbol id="spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.2 9.3c3.9-1.2 8.3-.9 11.7 1.1M6.8 12.4c3.2-.9 6.8-.6 9.6 1M7.4 15.3c2.6-.7 5.3-.5 7.5.8" stroke="#000" stroke-width="1.7" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
-<!-- ============ 1 · who are you ============ -->
-<section class="screen on" id="sJoin">
+<!-- ================= ONBOARDING ================= -->
+
+<section class="screen" id="sStart">
   <div class="pad-top"></div>
-  <svg class="prog" width="270" height="28"></svg>
-  <h1 class="hand">Hey pencil.<br>Who's drawing?</h1>
-  <div class="field"><input id="nameIn" maxlength="20" placeholder="your first name" autocomplete="given-name" enterkeyhint="next"></div>
-  <div class="lbl">Your Kiez</div>
-  <div class="pills" id="kiezPills"></div>
-  <div class="lbl">Pick your paper</div>
-  <div class="papers" id="papers"></div>
   <div class="grow"></div>
-  <button class="cta off" id="joinNext">Next →</button>
-  <div class="fine">A prototype for testing with friends. Nothing is stored on the server.</div>
+  <div class="logo hand">scribble<span>.</span></div>
+  <div class="sub center">Two strangers. One canvas. Live.</div>
+  <div class="tracebox"><svg class="padsvg" id="tracePad" viewBox="0 0 300 160"><path id="tracePath" d="M30 110 C 70 30, 110 30, 140 90 S 220 150, 270 50" stroke="#c9bfa8" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/><g id="traceInk"></g><circle id="traceDot" r="9" fill="#e0525e"/></svg></div>
+  <div class="hand center" id="traceHint" style="font-size:17px">trace the line to start ✏️</div>
+  <div class="grow"></div>
+  <div class="fadein" id="startBtns">
+    <button class="cta" id="startGo">Let's go →</button>
+    <div class="fine">Sign in with Apple comes with the App Store version.</div>
+  </div>
 </section>
 
-<!-- ============ 2 · self portrait ============ -->
+<section class="screen" id="sYear">
+  <div class="pad-top"></div>
+  <svg class="prog" data-f=".14" width="270" height="28"></svg>
+  <h1 class="hand">Born in…</h1>
+  <div class="wheel" id="wheel"></div>
+  <div class="sub center" id="ageTxt"></div>
+  <div class="lbl">I am</div>
+  <div class="pills" id="genderPills"><button class="pill sk" data-v="woman">a woman</button><button class="pill sk" data-v="man">a man</button><button class="pill sk" data-v="nonbinary">non-binary</button></div>
+  <div class="lbl">Who do you want to meet?</div>
+  <div class="pills" id="seekPills"><button class="pill sk" data-v="women">Women</button><button class="pill sk" data-v="men">Men</button><button class="pill sk" data-v="everyone">Everyone</button></div>
+  <div class="grow"></div>
+  <button class="cta off" id="yearNext">Next →</button>
+</section>
+
+<section class="screen" id="sKiez">
+  <div class="pad-top"></div>
+  <svg class="prog" data-f=".28" width="270" height="28"></svg>
+  <h1 class="hand">Where's your Kiez?</h1>
+  <div class="kiezmap" id="kiezMap">
+    <svg class="mapsvg" viewBox="0 0 320 300" preserveAspectRatio="none"><path class="elbe" d="M-10 215 C 60 190, 120 235, 190 205 S 290 185, 340 200 L 340 260 C 270 250, 200 270, 130 255 S 40 250, -10 265 Z"/><path class="alster" d="M205 60 C 225 70, 235 95, 222 120 C 212 140, 230 150, 214 168 C 202 160, 196 140, 200 120 C 186 100, 190 75, 205 60 Z"/></svg>
+  </div>
+  <div class="sub center">The numbers are people online there right now.</div>
+  <div class="grow"></div>
+  <button class="cta off" id="kiezNext">Next →</button>
+</section>
+
+<section class="screen" id="sPaper">
+  <div class="pad-top"></div>
+  <svg class="prog" data-f=".42" width="270" height="28"></svg>
+  <h1 class="hand">Pick your paper</h1>
+  <div class="sub">It sits behind your doodles. When you match, both papers blend.</div>
+  <div class="paperprev" id="paperPrev"><svg viewBox="0 0 270 140" width="100%" height="140"><path d="M20 100 C 60 30, 100 30, 130 90 S 200 140, 250 50" stroke="#2b2622" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 40 q 15 -15 30 0 t 30 0" stroke="#e0525e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 28 L 220 38" stroke="#3a7bd5" stroke-width="4" stroke-linecap="round"/><circle cx="205" cy="98" r="13" stroke="#f2b134" stroke-width="4" fill="none"/></svg><span class="hand pname" id="pName2">Cream</span></div>
+  <div class="papers" id="papers"></div>
+  <div class="grow"></div>
+  <button class="cta" id="paperNext">Cream it is →</button>
+</section>
+
 <section class="screen" id="sPortrait">
   <div class="pad-top"></div>
-  <svg class="prog" width="270" height="28"></svg>
+  <svg class="prog" data-f=".56" width="270" height="28"></svg>
   <div class="row"><h1 class="hand">Draw yourself.<br>15 seconds.</h1><div class="timer" id="ptimer"><span id="pnum">15</span></div></div>
-  <div class="sub">The worse, the better. People see this instead of a photo.</div>
+  <div class="sub">The worse, the better. People see this before your photo.</div>
   <div class="frame" id="pframe"><svg class="padsvg" id="ppad" viewBox="0 0 250 250"></svg></div>
   <div class="swatches" id="pcolors"></div>
   <div class="grow"></div>
-  <button class="cta" id="pNext">Skip →</button>
+  <button class="cta off" id="pNext">Start drawing to begin</button>
+  <button class="linkbtn" id="pSkip">skip for now</button>
 </section>
 
-<!-- ============ 3 · ready / doodle while matching ============ -->
+<section class="screen" id="sPhoto">
+  <div class="pad-top"></div>
+  <svg class="prog" data-f=".7" width="270" height="28"></svg>
+  <h1 class="hand">One photo.<br>Make it count.</h1>
+  <div class="polaroid">
+    <div class="tape"></div>
+    <label class="ph" id="ph"><input type="file" accept="image/*" id="photoIn" hidden><span class="phplus">＋</span><span class="phtxt">tap to add a photo<small>optional</small></span></label>
+    <div class="polcap hand"><input id="nameIn" placeholder="your name" maxlength="14" autocomplete="given-name"><span id="ageCap"></span></div>
+  </div>
+  <div class="namehint hand" id="nameHint">↑ write your first name on it</div>
+  <div class="sub center">Your photo starts blurry and clears up while you draw together.</div>
+  <button class="linkbtn" id="photoClear">remove photo</button>
+  <div class="grow"></div>
+  <button class="cta off" id="photoNext">Write your name on it</button>
+</section>
+
+<section class="screen" id="sAnthem">
+  <div class="pad-top"></div>
+  <svg class="prog" data-f=".86" width="270" height="28"></svg>
+  <h1 class="hand">Your anthem</h1>
+  <div class="spotnote"><svg width="18" height="18"><use href="#spotify"/></svg><span>Spotify connects in the App Store version. Pick one for now.</span></div>
+  <div class="tracks" id="anthemList"></div>
+  <div class="lbl">What do you make?</div>
+  <div class="pills" id="tagPills"></div>
+  <div class="grow"></div>
+  <button class="cta" id="anthemNext">Show me who's out there →</button>
+</section>
+
+<!-- ================= HOME TABS ================= -->
+
+<section class="screen tabbed" id="sHome">
+  <div class="pad-top"></div>
+  <div class="row"><div><h1 class="hand" id="hello">hey ✏️</h1><div class="sub" id="helloSub"></div></div><button class="meav av" id="homeAv" data-tab="sMe"></button></div>
+  <div id="giftCards"></div>
+  <div id="liveFriends"></div>
+  <div class="hand bigcount" id="homeCount"></div>
+  <div class="radar" id="radar"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="meDot av" id="radarMe"></div></div>
+  <div class="grow"></div>
+  <button class="cta" id="goMatch">Pencil me in ✏️</button>
+  <button class="cta light" id="homeInvite">Invite a friend to draw</button>
+</section>
+
+<section class="screen tabbed" id="sBook">
+  <div class="pad-top"></div>
+  <h1 class="hand">Sketchbook</h1>
+  <div class="sub" id="bookSub"></div>
+  <div class="bookgrid" id="bookGrid"></div>
+</section>
+
+<section class="screen tabbed" id="sChats">
+  <div class="pad-top"></div>
+  <div class="row"><h1 class="hand">Chats</h1><button class="invbtn" id="chatsInvite">＋ Invite</button></div>
+  <div class="sub">Everyone where you both said "draw again".</div>
+  <div id="chatList2"></div>
+</section>
+
+<section class="screen tabbed" id="sMe">
+  <div class="pad-top"></div>
+  <div class="mehead"><div class="bigav" id="meAv"></div><div><h1 class="hand" id="meName" style="margin:0"></h1><div class="sub" id="meKiez"></div></div></div>
+  <div class="mephoto" id="mePhoto"></div>
+  <div class="stats"><div><b id="stCanv">0</b>canvases</div><div><b id="stPeople">0</b>people</div><div><b id="stFriends">0</b>chats</div></div>
+  <div class="lbl">Your anthem</div><div id="meAnthem"></div>
+  <div class="lbl">What you make</div><div class="pills mini" id="meTags"></div>
+  <div class="lbl">Settings</div>
+  <div class="toggle"><span>Go invisible<small>Nobody can match with you or see you online</small></span><button class="sw2" id="invisibleSw" aria-label="Go invisible"></button></div>
+  <div class="setrow"><span>Who you want to meet</span><div class="pills mini" id="meSeek"><button class="pill sk" data-v="women">Women</button><button class="pill sk" data-v="men">Men</button><button class="pill sk" data-v="everyone">Everyone</button></div></div>
+  <button class="rowlink" id="mePlan">Your plan<span id="planTxt">Free</span></button>
+  <button class="rowlink" id="editName">Name and photo<span>›</span></button>
+  <button class="rowlink" id="editKiez">Kiez<span>›</span></button>
+  <button class="rowlink" id="editPaper">Paper color<span>›</span></button>
+  <button class="rowlink" id="redraw">Redraw self-portrait<span>›</span></button>
+  <button class="rowlink" id="editAnthem">Anthem and what you make<span>›</span></button>
+  <button class="rowlink" id="rules">Community rules<span>›</span></button>
+  <button class="rowlink red" id="resetMe">Delete my profile<span>›</span></button>
+  <div class="fine">While only a few people are testing, you also meet anyone after a short wait.</div>
+  <div class="fine">Prototype for testing with friends · <a href="/mockups/" style="color:inherit">design mockups</a></div>
+</section>
+
+<section class="screen" id="sThread">
+  <div class="pad-top"></div>
+  <div class="thead"><button class="back" id="thBack">‹</button><span class="av" id="thAv"></span><div><b id="thName"></b><small id="thStatus"></small></div></div>
+  <button class="livecard sk" id="thLive"><span>✏️</span><span><b id="thLiveT"></b><small>jump on a canvas together</small></span><i>Draw</i></button>
+  <div class="thread" id="thread"></div>
+  <div class="dpad" id="dpad">
+    <div class="dhead"><b class="hand">Doodle a message</b><span class="muted">black pen</span></div>
+    <svg class="dsvg" id="dsvg" viewBox="0 0 300 200"></svg>
+    <div class="two"><button class="cta ghost" id="dClear">Clear</button><button class="cta ghost" id="dCancel">Cancel</button><button class="cta" id="dSend">Send ✏️</button></div>
+  </div>
+  <form class="compose" id="compose"><button type="button" class="dbtn" id="doodleBtn">✏️</button><input id="dmIn" placeholder="Message…" maxlength="500" autocomplete="off" enterkeyhint="send"><button class="sendb">↑</button></form>
+</section>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="sHome"><img src="assets/icons/pencil.svg" alt="">Live</button>
+  <button data-tab="sBook"><img src="assets/icons/notebook.svg" alt="">Sketchbook</button>
+  <button data-tab="sChats"><img src="assets/icons/message-circle.svg" alt="">Chats<i class="badge hidden" id="chatBadge"></i></button>
+  <button data-tab="sMe"><img src="assets/icons/mood-smile.svg" alt="">Me</button>
+</nav>
+
+<!-- ================= MATCHING ================= -->
 <section class="screen" id="sMatch">
   <div class="pad-top"></div>
-  <svg class="prog loop" width="270" height="28"></svg>
+  <div class="mtop"><button class="xbtn" id="stopLook" aria-label="Stop looking">✕</button><svg class="prog loop" width="270" height="28"></svg><span style="width:36px"></span></div>
   <h1 class="hand" id="mTitle">Doodle what's on your mind</h1>
   <div class="sub" id="mSub">Whoever you match with sees it first. Then it's gone.</div>
   <div class="mbox">
@@ -64,10 +201,9 @@
   </div>
   <div class="online" id="online"></div>
   <button class="cta light" id="inviteBtn">Invite a friend to this canvas</button>
-  <div class="fine" id="inviteHint">Nobody around? Send the link. You'll land on one canvas together.</div>
 </section>
 
-<!-- ============ 4 · the canvas ============ -->
+<!-- ================= CANVAS ================= -->
 <section class="screen" id="sDraw">
   <div class="paper" id="paper"></div>
   <svg id="canvas" viewBox="0 0 1000 1800" preserveAspectRatio="xMidYMid slice"><g id="strokes"></g><g id="surprise"></g></svg>
@@ -75,6 +211,7 @@
 
   <div class="top">
     <button class="who" id="whoBtn"><span class="av" id="pAv"></span><span><b id="pName">…</b><small id="pKiez"></small></span></button>
+    <div class="cdwrap"><button class="cd" id="cd" aria-label="Music"></button><div class="cdl" id="cdLabel"></div></div>
     <div class="rt"><span class="timer2" id="timer">00:00</span><button class="xbtn" id="xBtn" aria-label="Leave the canvas">✕</button></div>
   </div>
 
@@ -87,10 +224,8 @@
   </div>
 
   <div class="lastrow hidden" id="lastRow"><span class="av mini" id="lastAv"></span><button class="bubble" id="lastBubble"><span id="lastTxt"></span></button><span class="more" id="more"></span></div>
-
   <div class="tools" id="tools"></div>
 
-  <!-- chat over the canvas -->
   <div class="chat" id="chat">
     <div class="chatlist" id="chatList"></div>
     <div class="typing" id="typing"></div>
@@ -98,50 +233,97 @@
     <button class="chatclose" id="chatClose">back to drawing</button>
   </div>
 
-  <!-- sticker drawer -->
-  <div class="sheet" id="stkSheet"><div class="sh"><b class="hand">Stickers</b><button class="close" data-close>✕</button></div><div class="stgrid" id="stgrid"></div><div class="fine">More packs (Hamburg, Kiez Nights, Love Letters) come with the paid version.</div></div>
+  <div class="sheet" id="musicSheet">
+    <div class="now"><div class="bigcd" id="bigcd"></div><div><b id="nowT"></b><small id="nowA"></small><small class="dj" id="nowDj"></small></div></div>
+    <div class="ctrl"><button id="mPrev">⏮</button><button class="pp" id="mPlay">⏸</button><button id="mNext">⏭</button></div>
+    <div class="bar"><i id="mBar"></i></div>
+    <div class="lbl">Pick the next track</div>
+    <div class="spotsearch"><svg width="16" height="16"><use href="#spotify"/></svg>Spotify search works in the App Store version</div>
+    <div class="tracks" id="trackList"></div>
+    <div class="fine">You both see the same track. Playback comes with Spotify.</div>
+  </div>
 
-  <!-- profile sheet -->
+  <div class="sheet" id="stkSheet">
+    <div class="sh"><b class="hand">Stickers</b><button class="close" data-close>✕</button></div>
+    <div class="packtabs" id="packTabs"></div>
+    <div class="stgrid" id="stgrid"></div>
+    <button class="cta hidden" id="packBuy" style="margin-top:12px"></button>
+  </div>
+
   <div class="sheet" id="profSheet">
-    <div class="sh"><b class="hand" id="profName"></b><button class="close" data-close>✕</button></div>
-    <div class="profrow"><div class="bigav" id="profAv"></div><div><div class="hand" style="font-size:16px" id="profKiez"></div><div class="fine" style="text-align:left">Their 15-second self-portrait</div></div></div>
-    <button class="act" id="aLeave">✏️ Put the pen down</button>
-    <button class="act red" id="aBlock">🚫 Leave &amp; block</button>
-    <button class="act red" id="aReport">⚠️ Report</button>
+    <div class="sh"><b class="hand" id="profName" style="font-size:22px"></b><button class="close" data-close>✕</button></div>
+    <div id="profMain">
+      <div class="profrow"><div class="bigav" id="profAv"></div><div class="profphoto" id="profPhoto"><div class="ppimg" id="profImg"></div><small id="profReveal"></small></div></div>
+      <div class="pills mini" id="profTags"></div>
+      <div id="profAnthem"></div>
+      <button class="act" id="aSave">📌 Save this canvas</button>
+      <button class="act" id="aGift">🎁 Gift a sticker pack</button>
+      <button class="act" id="aLeave">✏️ Put the pen down</button>
+      <button class="act red" id="aBlock">🚫 Leave &amp; block</button>
+      <button class="act red" id="aReport">⚠️ Report</button>
+    </div>
     <div class="reasons" id="reasons">
-      <label><input type="radio" name="rs" value="drawing">Inappropriate drawing</label>
+      <div class="hand" style="font-size:18px;margin-bottom:6px">What happened?</div>
+      <label><input type="radio" name="rs" value="drawing">Inappropriate or sexual drawing</label>
       <label><input type="radio" name="rs" value="chat">Rude or creepy messages</label>
-      <label><input type="radio" name="rs" value="fake">Fake or a bot</label>
+      <label><input type="radio" name="rs" value="fake">Fake profile or a bot</label>
+      <label><input type="radio" name="rs" value="minor">Seems under 18</label>
+      <label><input type="radio" name="rs" value="hate">Hate or harassment</label>
       <label><input type="radio" name="rs" value="other">Something else</label>
-      <button class="cta" id="rSend">Report and leave</button>
+      <label class="also"><input type="checkbox" id="alsoBlock" checked>Also block them</label>
+      <button class="cta off" id="rSend">Send report</button>
+      <button class="linkbtn" id="rBack">back</button>
     </div>
   </div>
 
-  <!-- leave confirm -->
-  <div class="leave" id="leave"><div class="hand" style="font-size:19px">Put the pen down?</div><div class="sub">The canvas is saved on your phone.</div><div class="two"><button class="cta" id="lvYes">Pen down</button><button class="cta ghost" id="lvNo">Keep drawing</button></div></div>
+  <div class="leave" id="leave"><div class="hand" style="font-size:19px">Put the pen down?</div><div class="sub">The canvas goes into your sketchbook.</div><div class="two"><button class="cta" id="lvYes">Pen down</button><button class="cta ghost" id="lvNo">Keep drawing</button></div></div>
 
-  <!-- ended -->
   <div class="ended" id="ended"><div class="endcard">
     <div class="hand" style="font-size:24px" id="endTitle">Pen down ✏️</div>
     <div class="sub" id="endSub"></div>
     <button class="tlbtn" id="tlOpen"><span class="tlmini"></span><span><b>Share the timelapse</b><small>Story, TikTok, WhatsApp</small></span><span>›</span></button>
     <div class="hand" style="font-size:18px;margin:4px 0 10px" id="againQ">Draw again?</div>
-    <div class="two"><button class="cta" id="again">Draw again 💘</button><button class="cta ghost" id="letbe">Let it be</button></div>
+    <div class="two"><button class="cta" id="again">Draw again 💘</button><button class="cta hidden" id="newOne">Find someone new</button><button class="cta ghost" id="letbe">Let it be</button></div>
     <div class="fine" id="againNote">They only find out if you both say yes.</div>
+    <button class="linkbtn" id="newLink">or find someone new right away →</button>
   </div></div>
 
-  <!-- timelapse -->
   <div class="tl" id="tl">
     <div class="tlcard" id="tlcard">
       <div class="tltop hand" id="tlTop"></div>
       <svg class="tlsvg" id="tlsvg"><g class="tlg"></g></svg>
       <div class="tlfoot"><div><b class="hand">scribble.</b><small>draw with someone in Hamburg</small><small id="tlUrl"></small></div><svg class="qr" id="qr"></svg></div>
     </div>
-    <div class="tlshare"><button id="tlShare"><img src="assets/icons/share.svg" alt="">Share</button><button id="tlSave"><img src="assets/icons/download.svg" alt="">Save</button><button id="tlReplay">↻<span>Replay</span></button></div>
+    <div class="tlshare"><button id="tlShare"><img src="assets/icons/share.svg" alt="">Share</button><button id="tlSave"><img src="assets/icons/download.svg" alt="">Save</button><button id="tlReplay"><b>↻</b>Replay</button></div>
     <button class="tlclose" id="tlClose">Done</button>
   </div>
 </section>
 
+<div class="scrim" id="scrim"></div>
+  <div class="sheet fixed" id="paySheet">
+    <div class="sh"><b class="hand" style="font-size:21px">Unlock more colors and stickers :)</b><button class="close" data-close>✕</button></div>
+    <div class="segs"><button class="on" data-pay="me">For me</button><button data-pay="gift">Gift 🎁</button></div>
+    <div id="payMe">
+      <div class="preview6" id="payPreview"></div>
+      <button class="plan" data-plan="month"><b>Monthly</b><span>6,99 € / month</span><small>All colors, all sticker packs, new packs every month</small></button>
+      <button class="plan sel" data-plan="year"><i class="best">best value</i><b>Yearly</b><span>39,99 € / year</span><small>That's 3,33 € a month</small></button>
+      <button class="plan" data-plan="pack" id="planPack"><b>Just this pack</b><span>1,99 €</span><small id="planPackS"></small></button>
+      <button class="cta" id="payBuy">Continue</button>
+      <div class="fine">Prototype: nothing is charged, it just unlocks.</div>
+    </div>
+    <div id="payGift" class="hidden">
+      <div class="sub" id="giftTo"></div>
+      <div class="giftgrid" id="giftGrid"></div>
+      <input class="note" id="giftNote" maxlength="80" placeholder="add a note (optional)">
+      <button class="cta" id="giftBuy"></button>
+      <div class="fine">Prototype: nothing is charged.</div>
+    </div>
+  </div>
+
+<button class="editx" id="editX" aria-label="Cancel">✕</button>
+<div class="bookview" id="bookView"><div class="pg" id="bvPage"></div><div class="hand" id="bvWho"></div><button class="cta ghost" id="bvClose" style="max-width:200px">Close</button></div>
+<div class="modal" id="modal"><div class="modalcard"><div class="hand" id="modalT" style="font-size:22px"></div><div class="sub" id="modalB"></div><div class="two" id="modalBtns"></div></div></div>
+<div class="banner" id="banner"><span class="av mini" id="bnAv"></span><span id="bnTxt"></span><button id="bnGo">Join</button><button class="bnx" id="bnX">✕</button></div>
 <div class="toast" id="toast"></div>
 <div class="conn" id="conn">reconnecting…</div>
 

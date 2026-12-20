@@ -3,3 +3,4 @@ node_modules/
 # album covers are copyrighted: scripts/fetch-covers.sh downloads them
 mockups/assets/covers/
 *.log
+app/data/
