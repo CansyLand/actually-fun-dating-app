@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App screens</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, "SF Pro Text", Helvetica, Arial, sans-serif; background: #ecebe6; color: #2b2622; padding: 40px 24px 80px; }
+  header { max-width: 1400px; margin: 0 auto 30px; }
+  header h1 { font-size: 28px; letter-spacing: -.5px; }
+  header p { color: #555; margin-top: 6px; max-width: 800px; line-height: 1.5; }
+  header nav { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  header nav a { font-size: 13px; color: #2b2622; background: #fff; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
+  h2.sec { max-width: 1400px; margin: 40px auto 18px; font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 44px 28px; max-width: 1400px; margin: 0 auto; }
+  .item { display: flex; flex-direction: column; align-items: center; scroll-margin-top: 20px; }
+  .item.flash .phone { box-shadow: 0 0 0 6px #e0525e, 0 24px 50px rgba(0,0,0,.2); }
+  .label { width: 340px; margin-bottom: 12px; }
+  .label b { font-size: 15px; display: block; }
+  .label span { font-size: 12.5px; color: #555; line-height: 1.4; display: block; margin-top: 3px; }
+
+  .phone { width: 340px; height: 720px; border-radius: 48px; border: 11px solid #111; position: relative; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.2); transition: box-shadow .3s;
+    background-color: #f4ecdc;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 100px; height: 28px; background: #111; border-radius: 16px; z-index: 50; }
+  .scroll { position: absolute; top: 0; left: 0; right: 0; bottom: 78px; overflow-y: auto; padding: 50px 16px 20px; scrollbar-width: none; }
+  .scroll.full { bottom: 0; }
+  .hand { font-family: "Chalkboard SE", "Marker Felt", "Comic Sans MS", cursive; }
+  .title { font-size: 26px; }
+  .muted { color: #8a7d6b; font-size: 12px; }
+  h3 { font-size: 12px; letter-spacing: .8px; color: #8a7d6b; margin: 18px 0 8px; font-weight: 700; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .back { font-size: 22px; cursor: pointer; width: 30px; }
+  .me { width: 40px; height: 40px; border-radius: 50%; background: #fffdf6; box-shadow: inset 0 0 0 2px #2b2622; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .cta { border: 0; border-radius: 999px; background: #2b2622; color: #fff; font-weight: 700; font-size: 15px; padding: 13px; cursor: pointer; width: 100%; box-shadow: 3px 3px 0 #e0525e; }
+  .cta.light { background: #fffdf6; color: #2b2622; border: 2px solid #2b2622; }
+
+  /* sketchy outline, boiling */
+  .sk { position: relative; isolation: isolate; }
+  .sk::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fffdf6; border: 2.2px solid #2b2622; border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px; filter: url(#rough-a); }
+  .boil-b .sk::before { filter: url(#rough-b); } .boil-c .sk::before { filter: url(#rough-c); }
+  .pill { display: inline-flex; padding: 6px 12px 7px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .pill.sk::before { border-radius: 999px; }
+  .pill.on { color: #fff; } .pill.on.sk::before { background: #2b2622; }
+  .tag.sk::before { background: #f2b134; border-radius: 999px; } .tag { padding: 5px 11px 6px; font-size: 12px; }
+
+  .gift { margin-top: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 13px; cursor: pointer; }
+  .gift.sk::before { background: #ffe9a8; }
+  .gift .box { font-size: 24px; animation: wiggle 1.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+  /* radar (from onboarding step 7) */
+  .who h2 { font-size: 24px; line-height: 1.15; margin-top: 16px; }
+  .radar { position: relative; margin: 14px auto 0; width: 230px; height: 230px; }
+  .radar.small { width: 180px; height: 180px; }
+  .radar.fit { transform: scale(.78); margin: -18px auto -40px; }
+  .radar .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #e0525e; animation: ping 2.4s ease-out infinite; opacity: 0; }
+  .radar .ring:nth-child(2) { animation-delay: .8s; } .radar .ring:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes ping { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+  .radar .mid { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px; border-radius: 50%; background: #fffdf6; border: 3px solid #2b2622; display: flex; align-items: center; justify-content: center; }
+  .radar .p { position: absolute; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2); animation: float 3s ease-in-out infinite; }
+  .radar .p:nth-of-type(odd) { animation-delay: -1.5s; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .radar .p::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; background: #2ecc71; border: 2px solid #fff; }
+  .livebar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 14px 0 10px; font-size: 13px; cursor: pointer; }
+  .livebar.sk::before { background: #e6f7ee; }
+  .livebar .go { margin-left: auto; background: #2ecc71; color: #fff; border-radius: 999px; padding: 4px 11px; font-weight: 700; font-size: 12px; }
+  .av { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; }
+
+  .wall { height: 140px; margin: 10px 0; overflow: hidden; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding: 11px 2px; border-bottom: 1px dashed #d9ceb9; }
+  .toggle:last-child { border-bottom: 0; }
+  .sw { width: 44px; height: 26px; border-radius: 999px; background: #2ecc71; position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: right .2s; }
+  .sw.off { background: #cfc6b6; } .sw.off::after { right: 21px; }
+
+  /* sketchbook */
+  .filters { display: flex; gap: 6px; margin: 12px 0 4px; }
+  .book { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; margin-top: 12px; }
+  .page { cursor: pointer; }
+  .page .pg { height: 150px; background: #fffdf6; border-radius: 10px; box-shadow: 0 3px 8px rgba(90,70,40,.15); transition: transform .2s; }
+  .page:nth-child(odd) .pg { transform: rotate(-1.5deg); } .page:nth-child(even) .pg { transform: rotate(1.5deg); }
+  .page:hover .pg { transform: rotate(0) scale(1.03); }
+  .page b { display: block; font-size: 12.5px; margin-top: 7px; }
+  .page small { font-size: 11px; color: #8a7d6b; }
+  .big { margin-top: 14px; height: 390px; background: #fffdf6; border-radius: 14px; box-shadow: 0 6px 18px rgba(90,70,40,.18); transform: rotate(-1deg); }
+  .meta { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .acts { display: flex; gap: 8px; margin-top: 14px; }
+  .acts button { flex: 1; border: 2px solid #2b2622; background: #fffdf6; border-radius: 14px; padding: 9px 4px; font-size: 11.5px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .acts button span { font-size: 18px; }
+  .acts button.red { color: #c0392b; border-color: #e6c3bd; }
+
+  /* chats */
+  .person { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px dashed #d9ceb9; cursor: pointer; }
+  .person:last-child { border-bottom: 0; }
+  .thumb { width: 48px; height: 48px; border-radius: 12px; background: #fffdf6; box-shadow: 0 2px 6px rgba(90,70,40,.12); flex-shrink: 0; position: relative; }
+  .thumb .dot { position: absolute; right: -3px; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: #2ecc71; border: 2px solid #f4ecdc; }
+  .person b { font-size: 14px; }
+  .person small { display: block; font-size: 11.5px; color: #8a7d6b; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .person small.new { color: #2b2622; font-weight: 600; }
+  .pbtn { margin-left: auto; border: 2px solid #2b2622; background: #fffdf6; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .pbtn.go { background: #2ecc71; border-color: #2ecc71; color: #fff; }
+  .unread { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; background: #e0525e; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .person.wait { opacity: .55; }
+  .expire { margin-left: auto; font-size: 10.5px; color: #a89a85; text-align: right; }
+
+  .thread { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .bubble { position: relative; isolation: isolate; padding: 9px 14px 10px; font-size: 14px; line-height: 1.3; max-width: 78%; width: fit-content; font-family: "Chalkboard SE", "Marker Felt", "Comic Sans MS", cursive; }
+  .bubble::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fffdf6; border: 2.2px solid #2b2622; border-radius: 18px 14px 20px 12px / 14px 20px 12px 18px; filter: url(#rough-a); }
+  .boil-b .bubble::before { filter: url(#rough-b); } .boil-c .bubble::before { filter: url(#rough-c); }
+  .bubble.mine { margin-left: auto; } .bubble.mine::before { background: #ffe9a8; }
+  .when { text-align: center; font-size: 10.5px; color: #a89a85; }
+  .compose { position: absolute; left: 12px; right: 12px; bottom: 22px; display: flex; gap: 8px; align-items: center; }
+  .compose .doodle { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #2b2622; background: #fffdf6; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+  .compose input { flex: 1; border: 2px solid #2b2622; border-radius: 999px; padding: 10px 14px; font-size: 14px; background: #fffdf6; outline: none; min-width: 0; }
+  .compose .send { width: 42px; height: 42px; border-radius: 50%; background: #2b2622; color: #fff; border: 0; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+  .golive { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; }
+  .golive.sk::before { background: #e6f7ee; }
+
+  /* me */
+  .selfie-big { width: 150px; height: 150px; border-radius: 50%; background: #fffdf6; box-shadow: inset 0 0 0 3px #2b2622, 0 6px 16px rgba(90,70,40,.15); margin: 14px auto 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  .redo { position: absolute; right: -2px; bottom: 6px; background: #2b2622; color: #fff; font-size: 11px; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+  .center { text-align: center; }
+  .row2 { display: flex; gap: 12px; margin-top: 14px; align-items: center; }
+  .pola { width: 92px; background: #fff; padding: 6px 6px 18px; box-shadow: 0 4px 10px rgba(0,0,0,.15); transform: rotate(-4deg); flex-shrink: 0; }
+  .pola div { height: 92px; background: radial-gradient(circle at 50% 38%, #e8b48a 0 22%, transparent 23%), radial-gradient(ellipse at 50% 95%, #3a7bd5 0 38%, transparent 39%), linear-gradient(#cfe0d6, #f4ecdc); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .stat { padding: 10px 6px; text-align: center; }
+  .stat b { display: block; font-size: 19px; font-family: "Chalkboard SE", cursive; }
+  .stat small { font-size: 10.5px; color: #8a7d6b; }
+  .plan { margin-top: 14px; padding: 14px; }
+  .plan.sk::before { background: #2b2622; }
+  .plan { color: #fff; }
+  .plan button { margin-top: 10px; border: 0; background: #f2b134; color: #2b2622; font-weight: 700; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+  .rowlink { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px; border-bottom: 1px dashed #d9ceb9; font-size: 14px; cursor: pointer; }
+  .rowlink small { color: #8a7d6b; font-size: 12px; }
+  .rowlink.red { color: #c0392b; }
+  .group { margin-top: 6px; padding: 4px 12px; }
+
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: rgba(255,252,245,.96); border-top: 1px solid #e6dcc8; display: flex; justify-content: space-around; padding: 10px 8px 22px; z-index: 5; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; color: #a89a85; cursor: pointer; position: relative; }
+  .tab span { font-size: 20px; display: flex; height: 24px; align-items: center; }
+  .tab.on .ic { stroke-width: 2.4; }
+  .tab.on { color: #2b2622; font-weight: 700; }
+  .tab .badge { position: absolute; top: -3px; right: -8px; background: #e0525e; color: #fff; font-size: 9px; border-radius: 999px; padding: 1px 5px; font-style: normal; }
+  /* ===== dark mood around the paper ===== */
+  .phone { background-color: #161412; color: #f4ecdc; }
+  .muted, .page small, .person small, .label-dark { color: #a89a85; }
+  h3 { color: #8a7d6b; }
+  .sk::before { background: #24211e; border-color: #e8dfcf; }
+  .gift.sk::before { background: #3a2f12; border-color: #f2b134; }
+  .livebar.sk::before, .golive.sk::before { background: #13301f; border-color: #2ecc71; }
+  .cta { background: #f4ecdc; color: #161412; }
+  .cta.light { background: transparent; color: #f4ecdc; border-color: #f4ecdc; }
+  .me { background: #fffdf6; color: #2b2622; }
+  .radar .mid { border-color: #f4ecdc; }
+  .radar .p { border-color: #161412; }
+  .pill.on.sk::before { background: #f4ecdc; } .pill.on { color: #161412; }
+  .tag.sk::before { background: #f2b134; border-color: #f2b134; } .tag { color: #161412; }
+  .page .pg, .big, .thumb { background: #f4ecdc; }
+  .person { border-bottom-color: #2e2a26; }
+  .thumb .dot { border-color: #161412; }
+  .pbtn { background: transparent; color: #f4ecdc; border-color: #f4ecdc; }
+  .person small.new { color: #f4ecdc; }
+  .rowlink, .toggle { border-bottom-color: #2e2a26; }
+  .rowlink.red { color: #ff7b6b; }
+  .stat b { color: #f4ecdc; }
+  .plan.sk::before { background: #f4ecdc; border-color: #f4ecdc; } .plan { color: #161412; } .plan .pdesc { color: #5b5045; }
+  .selfie-big { background: #fffdf6; }
+  .redo { background: #f4ecdc; color: #161412; }
+  .when { color: #6c6055; }
+  .bubble { color: #2b2622; }
+  .compose input { background: #24211e; color: #f4ecdc; border-color: #e8dfcf; }
+  .compose .doodle { background: #24211e; border-color: #e8dfcf; color: #f4ecdc; }
+  .compose .send { background: #f4ecdc; color: #161412; }
+  .tabs { background: #000; border-top: 0; }
+  .tab { color: #6c6055; } .tab.on { color: #fff; }
+  /* sketchbook avatars */
+  .pmeta { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+  .pmeta b { margin-top: 0 !important; }
+  .pav { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid #f4ecdc; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; }
+  .wallav { background: #3a7bd5; color: #fff; }
+  /* sketchy action buttons */
+  .acts button.skb { border: 0; background: transparent; color: #f4ecdc; }
+  .acts button.skb.red { color: #ff7b6b; }
+  .acts button.skb.red.sk::before { border-color: #ff7b6b; }
+  /* chat tails */
+  .bubble .tail { position: absolute; bottom: -9px; left: 18px; width: 16px; height: 12px; z-index: -1; fill: #fffdf6; }
+  .bubble.mine .tail { left: auto; right: 18px; transform: scaleX(-1); fill: #ffe9a8; }
+  .bubble.doodlemsg svg.dm { display: block; }
+  /* doodle composer */
+  .dpad { position: absolute; left: 10px; right: 10px; bottom: 76px; background: #24211e; border-radius: 20px; padding: 12px; z-index: 6; display: none; box-shadow: 0 -8px 30px rgba(0,0,0,.4); }
+  .dpad.open { display: block; animation: pop .3s; }
+  @keyframes pop { from { transform: scale(.9); opacity: 0; } }
+  .dhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .dsvg { background: #fffdf6; border-radius: 14px; display: block; touch-action: none; cursor: crosshair; width: 100%; }
+  .drow { display: flex; gap: 8px; margin-top: 10px; }
+  .dbtn { flex: 1; border: 2px solid #e8dfcf; background: transparent; color: #f4ecdc; border-radius: 999px; padding: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .dbtn.send2 { background: #f4ecdc; color: #161412; }
+  /* ===== timelapse share card (9:16) ===== */
+  .tl { position: absolute; inset: 0; z-index: 60; background: rgba(10,9,8,.92); display: none; align-items: center; justify-content: center; }
+  .tl.open { display: flex; animation: tlin .3s ease-out; }
+  @keyframes tlin { from { opacity: 0; } }
+  .tlwrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .tlcard { width: 236px; height: 420px; border-radius: 18px; position: relative; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.5); transform: rotate(-1.5deg); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .tltop { position: absolute; top: 14px; left: 14px; right: 14px; font-size: 16px; line-height: 1.2; color: #2b2622; z-index: 2; }
+  .tlsvg { position: absolute; left: 0; right: 0; top: 52px; width: 100%; height: 290px; }
+  .tlfoot { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; align-items: flex-end; justify-content: space-between; color: #2b2622; }
+  .tlfoot small { display: block; font-size: 9.5px; color: #6c6055; }
+  .tlfoot .qr { width: 46px; height: 46px; background: #fffdf6; padding: 3px; border-radius: 6px; }
+  .tlbadge { position: absolute; top: 58px; right: 10px; font-size: 9px; background: #2b2622; color: #f4ecdc; padding: 3px 7px; border-radius: 999px; transform: rotate(3deg); }
+  .tlshare { display: flex; gap: 10px; }
+  .tlshare button { width: 60px; border: 0; background: #24211e; color: #f4ecdc; border-radius: 16px; padding: 10px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; cursor: pointer; }
+  .tlshare button:hover { background: #3a3430; }
+  .tlclose { border: 0; background: transparent; color: #a89a85; font-size: 13px; cursor: pointer; padding: 4px 10px; }
+  .phone .tl { border-radius: 36px; }
+  .invbtn { border: 1.5px solid #e8dfcf; background: transparent; color: #f4ecdc; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .secnote { max-width: 760px; margin: -6px 0 18px 16px; font-size: 13px; color: #6c6055; line-height: 1.5; }
+  .ideas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .ideas .pill { font-size: 11.5px; padding: 5px 10px; cursor: pointer; }
+  .invpad { width: 100%; display: block; background: #f5dcd6; border-radius: 16px; touch-action: none; cursor: crosshair; }
+  .invpad.small { background: #fffdf6; }
+  .forrow { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+  .forrow input { flex: 1; background: #24211e; border: 1.5px solid #3a3430; color: #f4ecdc; border-radius: 999px; padding: 9px 13px; font: inherit; font-size: 13px; }
+  .invcard { background: #f5dcd6; border-radius: 18px; padding: 8px 8px 10px; margin: 12px 0 14px; transform: rotate(-1.5deg); }
+  .invcard svg { width: 100%; display: block; }
+  .invfor { color: #2b2622; font-size: 15px; padding-left: 6px; }
+  .wa { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: #25d366; color: #0b141a; font-weight: 700; font-size: 15px; padding: 12px; cursor: pointer; }
+  .shares { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .shares button { border: 0; background: #24211e; color: #f4ecdc; border-radius: 14px; padding: 9px 0 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; cursor: pointer; }
+  .qrbox { display: none; text-align: center; margin-top: 12px; } .qrbox.open { display: block; }
+  .bigqr { width: 140px; height: 140px; background: #fffdf6; padding: 8px; border-radius: 14px; margin-bottom: 6px; }
+  .wa-ui { background: #0b141a !important; }
+  .wahead { position: absolute; top: 0; left: 0; right: 0; padding: 50px 14px 10px; background: #1f2c34; display: flex; align-items: center; gap: 10px; color: #e9edef; }
+  .wahead small { display: block; font-size: 11px; color: #8696a0; }
+  .wav { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#f2b134,#e0525e); }
+  .wachat { position: absolute; top: 100px; left: 0; right: 0; bottom: 60px; padding: 14px 10px; display: flex; flex-direction: column; gap: 8px; font-family: -apple-system, system-ui, sans-serif; }
+  .wabub { max-width: 82%; padding: 6px 8px 16px; border-radius: 10px; font-size: 13px; color: #e9edef; position: relative; line-height: 1.35; }
+  .wabub i { position: absolute; right: 8px; bottom: 3px; font-size: 9.5px; color: #8696a0; font-style: normal; }
+  .wabub.wathem { background: #1f2c34; align-self: flex-start; }
+  .wabub.wame { background: #005c4b; align-self: flex-end; cursor: pointer; width: 78%; box-sizing: border-box; }
+  .wabub u { color: #53bdeb; text-decoration: none; }
+  .lp { background: #025144; border-radius: 7px; overflow: hidden; margin-bottom: 6px; }
+  .lp svg { width: 100%; display: block; background: #f5dcd6; height: 150px; }
+  .lpt { padding: 6px 8px; } .lpt b { display: block; font-size: 13px; } .lpt small { display: block; font-size: 11px; color: #a7c4bd; } .lpt .dom { color: #8696a0; }
+  .wainput { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: #1f2c34; display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; color: #8696a0; font-size: 20px; }
+  .wainput div { flex: 1; height: 34px; border-radius: 999px; background: #2a3942; }
+  .web { background: #f4ecdc !important; color: #2b2622 !important; }
+  .web .muted { color: #6c6055; }
+  .web .cta { background: #2b2622; color: #f4ecdc; }
+  .web .cta.light { background: transparent; color: #2b2622; border: 2px solid #2b2622; box-shadow: none; }
+  .url { position: absolute; top: 44px; left: 40px; right: 40px; text-align: center; font-size: 11px; background: #e6dcc8; border-radius: 8px; padding: 4px; color: #6c6055; z-index: 3; font-family: -apple-system, system-ui, sans-serif; }
+  .web .scroll { padding-top: 76px; }
+  .webcard { position: relative; background: #f5dcd6; border-radius: 18px; margin-top: 10px; }
+  .webcard svg { width: 100%; display: block; height: 220px; }
+  .replay { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #2b2622; color: #f4ecdc; cursor: pointer; }
+  .web .invpad.small { border: 2px dashed #c9bfa8; }
+  .webdone { display: none; text-align: center; margin-top: 14px; } .webdone.open { display: block; }
+  iframe.screen { width: 342px; height: 722px; border: 0; }
+  /* hand-drawn wobble on drawing previews, boils like the bubbles */
+  .pg svg, .big svg, .thumb svg, .selfie-big svg, .radar .mid svg, .bubble > svg:not(.tail), .invprev, .tlsvg { filter: url(#rough-a); }
+  .boil-b .pg svg, .boil-b .big svg, .boil-b .thumb svg, .boil-b .selfie-big svg, .boil-b .radar .mid svg, .boil-b .bubble > svg:not(.tail), .boil-b .invprev, .boil-b .tlsvg { filter: url(#rough-b); }
+  .boil-c .pg svg, .boil-c .big svg, .boil-c .thumb svg, .boil-c .selfie-big svg, .boil-c .radar .mid svg, .boil-c .bubble > svg:not(.tail), .boil-c .invprev, .boil-c .tlsvg { filter: url(#rough-c); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough-a"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough-b"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough-c"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <symbol id="selfie" viewBox="0 0 100 100"><circle cx="50" cy="48" r="28" fill="none" stroke="#2b2622" stroke-width="5"/><circle cx="40" cy="46" r="3.5"/><circle cx="60" cy="46" r="3.5"/><path d="M40 60 Q 50 68 60 60" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/><path d="M26 34 L 34 22 L 42 30 L 50 18 L 58 30 L 66 22 L 74 34" fill="none" stroke="#f2b134" stroke-width="5" stroke-linejoin="round"/></symbol>
+  <symbol id="mila" viewBox="0 0 100 100"><circle cx="50" cy="46" r="26" fill="none" stroke="#2b2622" stroke-width="4"/><path d="M28 34 Q 40 10 62 22 Q 76 26 74 42" fill="none" stroke="#e0525e" stroke-width="5" stroke-linecap="round"/><circle cx="41" cy="46" r="3"/><circle cx="59" cy="46" r="3"/><path d="M42 58 Q 50 64 58 58" fill="none" stroke="#2b2622" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="spotify" viewBox="0 0 168 168"><circle cx="84" cy="84" r="84" fill="#1DB954"/><path d="M40 62 C 74 52, 112 55, 132 70" stroke="#000" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M45 89 C 74 81, 106 84, 124 96" stroke="#000" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M50 114 C 74 108, 98 110, 116 120" stroke="#000" stroke-width="9" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="cv1" viewBox="0 0 100 120"><path d="M15 95 Q 50 80 85 95" stroke="#3a7bd5" stroke-width="3" fill="none"/><path d="M40 92 L 43 60 L 60 60 L 63 92" stroke="#2b2622" stroke-width="3" fill="none"/><circle cx="78" cy="30" r="9" fill="none" stroke="#f2b134" stroke-width="3"/><path d="M15 40 q 8 -10 16 0 t 16 0" stroke="#e0525e" stroke-width="3" fill="none"/></symbol>
+  <symbol id="cv2" viewBox="0 0 100 120"><path d="M10 95 L 32 45 L 48 70 L 66 32 L 90 95" stroke="#3a7bd5" stroke-width="3" fill="none"/><circle cx="76" cy="22" r="8" fill="#f2b134"/></symbol>
+  <symbol id="cv3" viewBox="0 0 100 120"><text x="26" y="70" font-size="38">🐟</text><path d="M15 95 q 12 -10 24 0 t 24 0 t 24 0" stroke="#e0525e" stroke-width="3" fill="none"/></symbol>
+  <symbol id="cv4" viewBox="0 0 100 120"><path d="M30 60 C 30 45, 48 42, 50 55 C 52 42, 70 45, 70 60 C 70 72, 58 80, 50 90 C 42 80, 30 72, 30 60" stroke="#e0525e" stroke-width="3" fill="none"/><path d="M20 30 L 30 20 M 75 25 L 85 35" stroke="#2b2622" stroke-width="3"/></symbol>
+  <symbol id="cv5" viewBox="0 0 100 120"><text x="20" y="60" font-size="26">⚓️</text><text x="55" y="90" font-size="22">🦀</text><path d="M10 100 Q 50 85 90 100" stroke="#3a7bd5" stroke-width="3" fill="none"/></symbol>
+  <symbol id="cv6" viewBox="0 0 100 120"><circle cx="50" cy="55" r="25" fill="none" stroke="#b07cf0" stroke-width="3"/><circle cx="50" cy="55" r="12" fill="none" stroke="#3f9e78" stroke-width="3"/><path d="M50 15 L 50 30 M 50 80 L 50 95 M 10 55 L 25 55 M 75 55 L 90 55" stroke="#f2b134" stroke-width="3"/></symbol>
+</svg>
+
+<header>
+  <h1>App screens</h1>
+  <p>Everything after onboarding. The bottom menu has four tabs: <b>Live</b>, <b>Sketchbook</b>, <b>Chats</b> and <b>Me</b>, plus the invite flow. Dark UI everywhere, so the paper canvases stand out. Tapping a tab or a row in any phone jumps to the screen it opens, highlighted in red. "Pencil me in" leads to the doodle-while-matching screen and then the drawing canvas (last section).</p>
+  <nav><a href="#live">✏️ Live</a><a href="#book">📖 Sketchbook</a><a href="#chats">💬 Chats</a><a href="#me">🙂 Me</a><a href="#session">🎨 Session</a><a href="onboarding.html">Onboarding →</a></nav>
+</header>
+
+<!-- ================= LIVE ================= -->
+<h2 class="sec" id="live">✏️ Live (home)</h2>
+<div class="grid">
+
+<div class="item" id="s-live">
+  <div class="label"><b>Live · busy evening</b><span>What you see when you open the app. New stuff on top, then the radar from onboarding. You tap "Pencil me in" whenever you're ready to match. If someone from your chats is live, a slim bar lets you join them.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="top"><div><div class="hand" style="font-size:24px">hey Artur ✏️</div><div class="muted">📍 St. Pauli · Friday night</div></div><div class="me" data-go="s-me"><svg width="32" height="32"><use href="#selfie"/></svg></div></div>
+      <div class="gift sk"><span class="box">🎁</span><div><b>Tom gifted you the Kiez Nights pack</b><div class="muted" style="font-size:11.5px">with a note: "for your sad sun"</div></div></div>
+      <div class="who">
+        <h2 class="hand">34 lonely pencils in St. Pauli are looking to hook up</h2>
+        <div class="radar fit">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="mid"><svg width="60" height="60"><use href="#selfie"/></svg></div>
+          <div class="p" style="left:10px;top:40px;background:linear-gradient(135deg,#f6a,#fc6)"></div>
+          <div class="p" style="left:170px;top:20px;background:linear-gradient(135deg,#06d6a0,#118ab2)"></div>
+          <div class="p" style="left:186px;top:150px;background:linear-gradient(135deg,#b07cf0,#3a7bd5)"></div>
+          <div class="p" style="left:30px;top:170px;background:linear-gradient(135deg,#f2b134,#e0525e)"></div>
+        </div>
+      </div>
+      <div class="livebar sk" data-go="s-thread"><div class="av" style="background:linear-gradient(135deg,#f6a,#fc6)"></div><span><b>Mila</b> is live right now</span><span class="go">Join</span></div>
+      <button class="cta" data-go="s-match">Pencil me in ✏️</button>
+    </div>
+    <div class="tabs" data-on="live"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================= SKETCHBOOK ================= -->
+<h2 class="sec" id="book">📖 Sketchbook</h2>
+<div class="grid">
+
+<div class="item" id="s-book">
+  <div class="label"><b>Sketchbook</b><span>Every canvas you drew with someone, like pages in a book. Filter by people, the Hamburg wall, or your favorites. Tap a page to open it.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="hand title">Sketchbook</div>
+      <div class="muted">14 canvases · 3 h 20 min drawn together</div>
+      <div class="filters"><span class="pill sk on">All</span><span class="pill sk">People</span><span class="pill sk">Wall</span><span class="pill sk">♥ Faves</span></div>
+      <div class="book">
+        <div class="page" data-go="s-canvas"><div class="pg"><svg width="100%" height="150"><use href="#cv1"/></svg></div><div class="pmeta"><i class="pav" style="background:linear-gradient(135deg,#f6a,#fc6)"></i><div><b>with Mila</b><small>Fri · 12 min</small></div></div></div>
+        <div class="page" data-go="s-canvas"><div class="pg"><svg width="100%" height="150"><use href="#cv2"/></svg></div><div class="pmeta"><i class="pav" style="background:linear-gradient(135deg,#06d6a0,#118ab2)"></i><div><b>with Tom</b><small>Wed · 8 min</small></div></div></div>
+        <div class="page" data-go="s-canvas"><div class="pg"><svg width="100%" height="150"><use href="#cv3"/></svg></div><div class="pmeta"><i class="pav" style="background:linear-gradient(135deg,#f2b134,#e0525e)"></i><div><b>with Lea</b><small>Mon · 21 min</small></div></div></div>
+        <div class="page" data-go="s-canvas"><div class="pg"><svg width="100%" height="150"><use href="#cv4"/></svg></div><div class="pmeta"><i class="pav" style="background:linear-gradient(135deg,#f6a,#fc6)"></i><div><b>with Mila</b><small>last week · 5 min</small></div></div></div>
+        <div class="page" data-go="s-canvas"><div class="pg"><svg width="100%" height="150"><use href="#cv5"/></svg></div><div class="pmeta"><i class="pav wallav">⚓︎</i><div><b>Hamburg wall</b><small>your corner</small></div></div></div>
+        <div class="page" data-go="s-canvas"><div class="pg"><svg width="100%" height="150"><use href="#cv6"/></svg></div><div class="pmeta"><i class="pav" style="background:linear-gradient(135deg,#b07cf0,#3a7bd5)"></i><div><b>with Jonas</b><small>2 weeks ago</small></div></div></div>
+      </div>
+    </div>
+    <div class="tabs" data-on="book"></div>
+  </div>
+</div>
+
+<div class="item" id="s-canvas">
+  <div class="label"><b>One canvas</b><span>The full drawing with who, when and how long. Share plays the 9:16 timelapse: both pencils redraw it, with the Kiez and a QR code. Made for Stories and TikTok. Draw again, or delete it.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="tl" id="tlBook">
+    <div class="tlwrap">
+      <div class="tlcard" style="background:#f4ecdc">
+        <div class="tltop hand">drew this with a stranger<br>in St. Pauli ✏️</div>
+        <svg class="tlsvg" viewBox="0 0 318 698" preserveAspectRatio="xMidYMid meet"><g class="tlg"></g><g class="penA" style="opacity:0"><rect x="-26" y="-4" width="20" height="8" fill="#f2b134" stroke="#2b2622" stroke-width="1.2"/><rect x="-30" y="-4" width="4" height="8" fill="#e88a9a"/><path d="M-6 -4 L4 0 L-6 4 Z" fill="#e8c9a0" stroke="#2b2622" stroke-width="1.2"/><path d="M0 -1.5 L4 0 L0 1.5 Z" fill="#2b2622"/></g><g class="penB" style="opacity:0"><rect x="-26" y="-4" width="20" height="8" fill="#f2b134" stroke="#2b2622" stroke-width="1.2"/><rect x="-30" y="-4" width="4" height="8" fill="#e88a9a"/><path d="M-6 -4 L4 0 L-6 4 Z" fill="#e8c9a0" stroke="#2b2622" stroke-width="1.2"/><path d="M0 -1.5 L4 0 L0 1.5 Z" fill="#e0525e"/></g></svg>
+        <div class="tlfoot"><div><b class="hand" style="font-size:17px">scribble.</b><small>draw with someone in Hamburg</small><small>scribble.app/hh</small></div><svg class="qr"></svg></div>
+        <div class="tlbadge">timelapse · 4 min in 12 s</div>
+      </div>
+      <div class="tlshare">
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg><span>Story</span></button>
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></svg><span>TikTok</span></button>
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /> <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg><span>WhatsApp</span></button>
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /></svg><span>Save</span></button>
+      </div>
+      <button class="tlclose" data-tlclose>Done</button>
+    </div>
+  </div>
+    <div class="scroll">
+      <div class="top"><span class="back" data-go="s-book">‹</span><span class="hand" style="font-size:17px">Fri, 20 Dec · 21:14</span><span style="font-size:20px;cursor:pointer" onclick="this.textContent = this.textContent === '♡' ? '♥' : '♡'">♡</span></div>
+      <div class="big"><svg width="100%" height="390"><use href="#cv1"/></svg></div>
+      <div class="meta"><div class="av" style="width:36px;height:36px;background:linear-gradient(135deg,#f6a,#fc6)"></div><div><b style="font-size:14px">with Mila</b><div class="muted">12 min · prompt: "your perfect Sunday in Hamburg"</div></div></div>
+      <div class="acts">
+        <button class="skb sk" id="cvShare"><span>📤</span>Share</button>
+        <button class="skb sk" data-go="s-thread"><span>✏️</span>Draw again</button>
+        <button class="skb sk red"><span>🗑</span>Delete</button>
+      </div>
+    </div>
+    <div class="tabs" data-on="book"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================= CHATS ================= -->
+<h2 class="sec" id="chats">💬 Chats</h2>
+<div class="grid">
+
+<div class="item" id="s-chats">
+  <div class="label"><b>Chats</b><span>Everyone where you both said "draw again". Live people first with "Join". Below that, people you said yes to who haven't answered yet. Those expire after 7 days, which adds a little urgency.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="top"><div class="hand title">Chats</div><button class="invbtn" data-go="s-inv1">＋ Invite</button></div>
+      <h3>LIVE NOW</h3>
+      <div class="person" data-go="s-thread"><div class="thumb"><svg width="48" height="48" viewBox="0 0 100 100"><use href="#mila"/></svg><span class="dot"></span></div><div><b>Mila</b><small>drawing in St. Pauli right now</small></div><button class="pbtn go">Join</button></div>
+      <h3>DRAW AGAIN</h3>
+      <div class="person" data-go="s-thread"><div class="thumb"><svg width="48" height="48" viewBox="0 0 100 120"><use href="#cv2"/></svg></div><div><b>Tom</b><small class="new">for your sad sun 🌞</small></div><span class="unread">1</span></div>
+      <div class="person" data-go="s-thread"><div class="thumb"><svg width="48" height="48" viewBox="0 0 100 120"><use href="#cv6"/></svg></div><div><b>Jonas</b><small>haha that fish was a crime</small></div></div>
+      <h3>WAITING FOR THEM</h3>
+      <div class="person wait"><div class="thumb"><svg width="48" height="48" viewBox="0 0 100 120"><use href="#cv3"/></svg></div><div><b>Lea</b><small>you said "draw again"</small></div><span class="expire">5 days<br>left</span></div>
+    </div>
+    <div class="tabs" data-on="chats"></div>
+  </div>
+</div>
+
+<div class="item" id="s-thread">
+  <div class="label"><b>Chat with someone</b><span>Same sketchy bubbles as on the canvas. You can send a small doodle instead of text (✏️ button). When the other person is live, the top card takes you straight onto a canvas together.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll full" style="padding-bottom:80px">
+      <div class="top"><span class="back" data-go="s-chats">‹</span><div style="display:flex;align-items:center;gap:8px"><div class="me" style="width:34px;height:34px"><svg width="28" height="28" viewBox="0 0 100 100"><use href="#mila"/></svg></div><div><b style="font-size:14px">Mila</b><div style="font-size:11px;color:#2ecc71">● live now</div></div></div><span style="font-size:18px;cursor:pointer" title="Profile & options">⋯</span></div>
+      <div class="golive sk"><span style="font-size:20px">✏️</span><span style="font-size:13px"><b>Mila is drawing right now</b><br><span class="muted">jump on the canvas together</span></span><span class="pbtn go" style="margin-left:auto" data-go="s-match">Draw</span></div>
+      <div class="thread" id="thread">
+        <div class="when">Friday · after drawing</div>
+        <div class="bubble">that was fun!! your lighthouse café 😂<svg class="tail" viewBox="0 0 16 12"><path d="M1 0 L4 11 L13 0" stroke="#2b2622" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <div class="bubble mine">it's a café with a chimney. obviously.<svg class="tail" viewBox="0 0 16 12"><path d="M1 0 L4 11 L13 0" stroke="#2b2622" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <div class="bubble"><svg width="110" height="70" viewBox="0 0 110 70"><path d="M15 40 C 15 25, 35 22, 40 35 C 45 22, 65 25, 65 40 C 65 52, 50 58, 40 66 C 30 58, 15 52, 15 40" stroke="#e0525e" stroke-width="3" fill="none"/><text x="72" y="45" font-size="22">☕️</text></svg><svg class="tail" viewBox="0 0 16 12"><path d="M1 0 L4 11 L13 0" stroke="#2b2622" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <div class="when">today</div>
+        <div class="bubble">draw tonight? I have a new sticker pack 🦀<svg class="tail" viewBox="0 0 16 12"><path d="M1 0 L4 11 L13 0" stroke="#2b2622" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="dpad" id="dpad">
+      <div class="dhead"><b class="hand">Doodle a message</b><span class="muted">black pen · sends as a bubble</span></div>
+      <svg class="dsvg" id="dsvg" width="292" height="190"></svg>
+      <div class="drow"><button class="dbtn" id="dClear">Clear</button><button class="dbtn" id="dCancel">Cancel</button><button class="dbtn send2" id="dSend">Send ✏️</button></div>
+    </div>
+    <div class="compose"><button class="doodle" id="doodleBtn" title="Send a doodle">✏️</button><input placeholder="Message…" id="msgIn"><button class="send" id="msgSend">↑</button></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================= ME ================= -->
+<h2 class="sec" id="me">🙂 Me</h2>
+<div class="grid">
+
+<div class="item" id="s-me">
+  <div class="label"><b>Me</b><span>Your profile the way others see it: self-portrait first, then the photo, tags and anthem. A few playful stats, your plan, and settings.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="top"><span></span><span class="hand" style="font-size:17px">that's you</span><span style="font-size:20px;cursor:pointer" data-go="s-settings">⚙︎</span></div>
+      <div class="selfie-big"><svg width="120" height="120"><use href="#selfie"/></svg><span class="redo">redraw</span></div>
+      <div class="center hand" style="font-size:24px;margin-top:10px">Artur, 28</div>
+      <div class="center muted">📍 St. Pauli</div>
+      <div class="row2">
+        <div class="pola"><div></div></div>
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag sk">Illustration</span><span class="tag sk">Music</span><span class="tag sk">Bad doodles</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px"><svg width="26" height="26"><use href="#spotify"/></svg><span><b>Midnight City</b><br><span class="muted">M83</span></span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat sk"><b>7</b><small>people drawn with</small></div>
+        <div class="stat sk"><b>3h 20</b><small>of drawing</small></div>
+        <div class="stat sk"><b>2</b><small>photos revealed</small></div>
+      </div>
+      <div class="plan sk"><b>You're on Free</b><div class="pdesc" style="font-size:12px;margin-top:2px">5 colors · basic stickers</div><button style="background:#161412;color:#f4ecdc">Unlock more colors and stickers :)</button></div>
+      <div class="rowlink" data-go="s-settings"><span>⚙︎ Settings</span><small>›</small></div>
+    </div>
+    <div class="tabs" data-on="me"></div>
+  </div>
+</div>
+
+<div class="item" id="s-settings">
+  <div class="label"><b>Settings</b><span>Grouped and short. Most important on top: going invisible for a while, and who you want to draw with. Legal pages and deleting your account sit at the bottom, as German law requires them to be easy to find.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="top"><span class="back" data-go="s-me">‹</span><span class="hand" style="font-size:20px">Settings</span><span style="width:30px"></span></div>
+      <h3>DRAWING</h3>
+      <div class="group sk">
+        <div class="toggle"><span>👻 Invisible for now<br><small class="muted">nobody can match with you</small></span><div class="sw off"></div></div>
+        <div class="rowlink"><span>Draw with</span><small>Everyone ›</small></div>
+        <div class="rowlink"><span>Age range</span><small>24–34 ›</small></div>
+        <div class="rowlink" style="border:0"><span>My Kiez</span><small>St. Pauli ›</small></div>
+      </div>
+      <h3>NOTIFICATIONS</h3>
+      <div class="group sk">
+        <div class="toggle"><span>Someone from chats is live</span><div class="sw"></div></div>
+        <div class="toggle"><span>Pokes and gifts</span><div class="sw"></div></div>
+        <div class="toggle"><span>My Kiez gets busy</span><div class="sw off"></div></div>
+      </div>
+      <h3>ACCOUNT</h3>
+      <div class="group sk">
+        <div class="rowlink"><span>Subscription</span><small>Free ›</small></div>
+        <div class="rowlink"><span>Spotify</span><small>connected ›</small></div>
+        <div class="rowlink"><span>Blocked people</span><small>1 ›</small></div>
+        <div class="rowlink" style="border:0"><span>Impressum · Privacy · Terms</span><small>›</small></div>
+      </div>
+      <div class="rowlink" style="margin-top:8px;border:0"><span>Log out</span></div>
+      <div class="rowlink red" style="border:0"><span>Delete account</span></div>
+    </div>
+    <div class="tabs" data-on="me"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================= INVITE ================= -->
+<h2 class="sec" id="invite">📨 Invite a friend</h2>
+<p class="secnote">You draw something for one friend and send it. They open it in the browser, see it draw itself, and can draw back without the app. WhatsApp is the main way, but every other way works too: the app never needs your contacts or WhatsApp access, it just hands over a link.</p>
+<div class="grid">
+
+<div class="item" id="s-inv1">
+  <div class="label"><b>1 · Draw for a friend</b><span>From "＋ Invite" in Chats. A paper pad in your color, a nudge if you're stuck, and an optional first name. Try drawing here.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="top"><span class="back" data-go="s-chats">‹</span><span></span></div>
+      <div class="hand title" style="margin-top:4px">Draw something<br>for a friend</div>
+      <div class="muted" style="margin:4px 0 10px">They see it draw itself, then they can draw back.</div>
+      <div class="ideas"><span class="sk pill">how you met</span><span class="sk pill">them as an animal</span><span class="sk pill">an inside joke</span></div>
+      <svg class="invpad" id="invPad" viewBox="0 0 280 260"></svg>
+      <div class="forrow"><span class="hand">for</span><input id="invName" placeholder="Jana (optional)"></div>
+      <button class="cta" data-go="s-inv2" id="invNext">Send it →</button>
+    </div>
+    <div class="tabs" data-on="chats"></div>
+  </div>
+</div>
+
+<div class="item" id="s-inv2">
+  <div class="label"><b>2 · Send it, any way</b><span>WhatsApp first: it opens WhatsApp's own chat picker, so you pick the friend there. No WhatsApp? Messages, Instagram, the iOS share sheet, a copied link, or a QR code to show in person.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scroll">
+      <div class="top"><span class="back" data-go="s-inv1">‹</span><span class="hand" style="font-size:17px">Send your doodle</span><span></span></div>
+      <div class="invcard"><svg class="invprev" viewBox="0 0 280 260"></svg><div class="hand invfor">for <span class="invwho">a friend</span> ✏️</div></div>
+      <button class="wa" data-go="s-inv3"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /> <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg><span>Send on WhatsApp</span></button>
+      <div class="shares">
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8" /> <path d="M8 13h6" /> <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12" /></svg><span>Messages</span></button>
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg><span>Instagram</span></button>
+        <button id="copyLnk"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6 -6" /> <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" /> <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" /></svg><span>Copy link</span></button>
+        <button id="qrBtn"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M7 17l0 .01" /> <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M7 7l0 .01" /> <path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /> <path d="M17 7l0 .01" /> <path d="M14 14l3 0" /> <path d="M20 14l0 .01" /> <path d="M14 14l0 3" /> <path d="M14 20l3 0" /> <path d="M17 17l3 0" /> <path d="M20 17l0 3" /></svg><span>QR code</span></button>
+        <button><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M8.7 10.7l6.6 -3.4" /> <path d="M8.7 13.3l6.6 3.4" /></svg><span>More</span></button>
+      </div>
+      <div class="qrbox" id="qrBox"><svg class="bigqr" id="bigQr"></svg><div class="muted">Show this to them. Their camera opens the doodle.</div></div>
+      <div class="muted" style="text-align:center;margin-top:10px;font-size:11px">The link works for 7 days and only for one person.</div>
+    </div>
+    <div class="tabs" data-on="chats"></div>
+  </div>
+</div>
+
+<div class="item" id="s-inv3">
+  <div class="label"><b>3 · What your friend gets</b><span>A normal WhatsApp message with a big preview of the doodle. The text is short and yours to edit before sending.</span></div>
+  <div class="phone wa-ui"><div class="notch"></div>
+    <div class="wahead"><span>‹</span><div class="wav"></div><div><b>Jana</b><small>online</small></div></div>
+    <div class="wachat">
+      <div class="wabub wathem">are you coming to the opening on friday?<i>19:02</i></div>
+      <div class="wabub wame" data-go="s-inv4"><div class="lp"><svg class="invprev" viewBox="0 0 280 260"></svg><div class="lpt"><b>Artur drew you something ✏️</b><small>Tap to watch it draw itself, then draw back</small><small class="dom">scribble.app</small></div></div>I drew you something, draw me something back 👀<br><u>scribble.app/d/7Fk2</u><i>19:05 ✓✓</i></div>
+    </div>
+    <div class="wainput"><span>＋</span><div></div><span>🎙</span></div>
+  </div>
+</div>
+
+<div class="item" id="s-inv4">
+  <div class="label"><b>4 · Opens in the browser</b><span>No app needed. The doodle draws itself, then they draw back right there. Their answer lands in your Chats. To draw live together they get the app, and the invite skips the line.</span></div>
+  <div class="phone web"><div class="notch"></div>
+    <div class="url">🔒 scribble.app/d/7Fk2</div>
+    <div class="scroll" style="top:22px">
+      <div class="hand" style="font-size:20px;margin-top:8px">Artur drew you<br>something ✏️</div>
+      <div class="webcard"><svg class="invprev webplay" viewBox="0 0 280 260"></svg><button class="replay" id="webReplay">↻</button></div>
+      <div class="hand" style="font-size:16px;margin:14px 0 6px">Your turn. Draw back:</div>
+      <svg class="invpad small" id="backPad" viewBox="0 0 280 150"></svg>
+      <button class="cta" id="backSend" style="margin-top:10px">Send it to Artur</button>
+      <div class="webdone" id="webDone"><div class="hand" style="font-size:18px">Sent ✓</div><div class="muted">Want to draw together, live?</div><button class="cta light" style="margin-top:8px">Get the app · skip the line</button></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ================= SESSION ================= -->
+<h2 class="sec" id="session">🎨 Session: after "Pencil me in"</h2>
+<div class="grid">
+
+<div class="item" id="s-match">
+  <div class="label"><b>Doodle while matching</b><span>Same as onboarding step 8: black pen, the pencils draw a heart on a loop. No button.</span></div>
+  <iframe class="screen" src="onboarding.html?solo=8" title="Doodle while matching" id="matchFrame" loading="lazy"></iframe>
+</div>
+
+<div class="item" id="s-canvas-live">
+  <div class="label"><b>Match: straight onto the canvas</b><span>The drawing screen, starting with the partner's surprise doodle. Tap the name for profile, leave, block or report.</span></div>
+  <iframe class="screen" src="drawing-screen-v2.html?match=1" title="Drawing screen after a match" loading="lazy"></iframe>
+</div>
+
+</div>
+
+<script>
+/* boil */
+const boil = ['', 'boil-b', 'boil-c']; let bi = 0;
+setInterval(() => { document.body.classList.remove('boil-b','boil-c'); bi = (bi+1) % 3; if (boil[bi]) document.body.classList.add(boil[bi]); }, 160);
+
+/* tab bars */
+const TABS = [['live',"<svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" /></svg>",'Live','s-live'],['book',"<svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\" /> <path d=\"M13 8l2 0\" /> <path d=\"M13 12l2 0\" /></svg>",'Sketchbook','s-book'],['chats',"<svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1\" /></svg>",'Chats','s-chats'],['me',"<svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 10l.01 0\" /> <path d=\"M15 10l.01 0\" /> <path d=\"M9.5 15a3.5 3.5 0 0 0 5 0\" /></svg>",'Me','s-me']];
+document.querySelectorAll('.tabs').forEach(t => {
+  t.innerHTML = TABS.map(([k,i,n,go]) => `<div class="tab${t.dataset.on === k ? ' on' : ''}" data-go="${go}"><span>${i}</span>${n}${k === 'chats' ? '<i class="badge">1</i>' : ''}</div>`).join('');
+});
+
+
+/* ===== timelapse player: replays the canvas strokes with two pencils ===== */
+const TL = {
+  qr(svg, seed) {
+    let x = seed || 7; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647; const n = 21; let h = '';
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if ((i < 8 && j < 8) || (i < 8 && j > 12) || (i > 12 && j < 8)) continue; if (rnd() > .5) h += `<rect x="${j}" y="${i}" width="1" height="1" fill="#2b2622"/>`; }
+    const f = (ox, oy) => h += `<rect x="${ox}" y="${oy}" width="7" height="7" fill="#2b2622"/><rect x="${ox+1}" y="${oy+1}" width="5" height="5" fill="#fffdf6"/><rect x="${ox+2}" y="${oy+2}" width="3" height="3" fill="#2b2622"/>`;
+    f(0,0); f(14,0); f(0,14); svg.setAttribute('viewBox', '0 0 21 21'); svg.innerHTML = h;
+  },
+  open(overlay, sources) {
+    overlay.classList.add('open');
+    TL.qr(overlay.querySelector('.qr'), 11);
+    TL.play(overlay, sources);
+    overlay.querySelector('[data-tlclose]').onclick = () => { overlay.classList.remove('open'); overlay._run = null; };
+  },
+  play(overlay, sources) {
+    const g = overlay.querySelector('.tlg'), pens = { a: overlay.querySelector('.penA'), b: overlay.querySelector('.penB') };
+    g.innerHTML = ''; pens.a.style.opacity = pens.b.style.opacity = 0;
+    const items = sources.map(src => { const c = src.cloneNode(true); c.removeAttribute('class'); c.style.animation = 'none'; g.appendChild(c);
+      if (c.getTotalLength && !/image|text|use/.test(c.tagName)) { c._geo = 1; c._L = c.getTotalLength(); c.style.strokeDasharray = c._L; c.style.strokeDashoffset = c._L; } else c.style.opacity = 0;
+      c._who = src.dataset.who === 'p' ? 'b' : 'a'; return c; });
+    try { const b = g.getBBox(), pad = 24, w = b.width + pad*2, h = b.height + pad*2; overlay.querySelector('.tlsvg').setAttribute('viewBox', `${b.x-pad} ${b.y-pad} ${w} ${h}`); overlay._k = Math.max(w / 236, h / 290); } catch (e) { overlay._k = 1; }
+    const run = {}; overlay._run = run; let i = 0, start = null;
+    function step(ts) {
+      if (overlay._run !== run) return;
+      const it = items[i];
+      if (!it) { setTimeout(() => { if (overlay._run === run) TL.play(overlay, sources); }, 1800); return; }
+      if (!it._geo) { it.style.opacity = 1; i++; return setTimeout(() => requestAnimationFrame(step), 250); }
+      if (start === null) start = ts;
+      const f = Math.min((ts - start) / Math.max(250, it._L / .45), 1);
+      it.style.strokeDashoffset = it._L * (1 - f);
+      const p = it.getPointAtLength(it._L * f), pen = pens[it._who];
+      pen.style.opacity = 1; pen.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(-35) scale(${1.1*overlay._k})`);
+      if (f >= 1) { i++; start = null; }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+};
+
+/* sketchbook share -> timelapse */
+$('cvShare').onclick = e => { e.stopPropagation(); TL.open($('tlBook'), [...document.querySelectorAll('#cv1 > *')].map(n => { n.dataset.who = n.getAttribute('stroke') === '#e0525e' || n.getAttribute('stroke') === '#f2b134' ? 'p' : ''; return n; })); };
+
+/* invite: draw for a friend */
+const DEMO = '<path d="M60 170 C 60 110, 110 80, 140 80 C 190 80, 220 120, 220 170" stroke="#2b2622" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="110" cy="135" r="14" stroke="#2b2622" stroke-width="5" fill="none"/><circle cx="170" cy="135" r="14" stroke="#2b2622" stroke-width="5" fill="none"/><path d="M124 135 L 156 135" stroke="#2b2622" stroke-width="5" stroke-linecap="round"/><path d="M115 195 Q 140 215 165 195" stroke="#e0525e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 60 L 60 75 M 230 55 L 210 72 M 140 30 L 140 52" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/>';
+function vbPad(svgEl, color, w) {
+  let cur = null;
+  const P = e => { const r = svgEl.getBoundingClientRect(), vb = svgEl.viewBox.baseVal; return [Math.round((e.clientX - r.left) * vb.width / r.width), Math.round((e.clientY - r.top) * vb.height / r.height)]; };
+  svgEl.addEventListener('pointerdown', e => { svgEl.setPointerCapture(e.pointerId); if (svgEl.dataset.demo) { svgEl.innerHTML = ''; delete svgEl.dataset.demo; } const [x,y] = P(e); cur = document.createElementNS('http://www.w3.org/2000/svg','path'); Object.entries({ stroke: color, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: `M${x} ${y}` }).forEach(([k,v]) => cur.setAttribute(k, v)); svgEl.appendChild(cur); });
+  svgEl.addEventListener('pointermove', e => { if (!cur) return; const [x,y] = P(e); cur.setAttribute('d', cur.getAttribute('d') + ` L${x} ${y}`); });
+  ['pointerup','pointercancel'].forEach(ev => svgEl.addEventListener(ev, () => { cur = null; syncInvite(); }));
+}
+$('invPad').innerHTML = DEMO; $('invPad').dataset.demo = 1;
+vbPad($('invPad'), '#2b2622', 5); vbPad($('backPad'), '#3a7bd5', 4);
+function syncInvite() {
+  document.querySelectorAll('.invprev').forEach(s => { if (!s.classList.contains('webplay')) s.innerHTML = $('invPad').innerHTML; });
+  const n = $('invName').value.trim() || 'a friend';
+  document.querySelectorAll('.invwho').forEach(x => x.textContent = n);
+  document.querySelector('.wahead b').textContent = n === 'a friend' ? 'Jana' : n;
+}
+/* the web page replays the doodle like a timelapse */
+function webPlay() {
+  const s = document.querySelector('.webplay'); s.innerHTML = $('invPad').innerHTML;
+  const items = [...s.children].map(c => { const L = c.getTotalLength(); c.style.strokeDasharray = `${L} ${L+10}`; c.style.strokeDashoffset = L + 5; return [c, L]; });
+  const run = s._run = {}; let t0 = null;
+  (function f(ts) { if (s._run !== run) return; t0 ??= ts; const t = (ts - t0) / 1000 - .3;
+    items.forEach(([c, L], i) => { const k = Math.min(Math.max((t - i * .55) / .8, 0), 1); c.style.strokeDashoffset = k ? L * (1 - k) : L + 5; });
+    if (t < items.length * .55 + 1) requestAnimationFrame(f); })(performance.now());
+}
+$('invName').addEventListener('input', syncInvite);
+document.querySelectorAll('.ideas .pill').forEach(p => p.onclick = () => { $('invPad').innerHTML = ''; delete $('invPad').dataset.demo; document.querySelector('#s-inv1 .muted').textContent = 'Draw ' + p.textContent + '.'; });
+$('invNext').addEventListener('click', syncInvite);
+$('qrBtn').onclick = () => { $('qrBox').classList.toggle('open'); TL.qr($('bigQr'), 29); };
+$('copyLnk').onclick = function () { this.querySelector('span').textContent = 'Copied ✓'; };
+$('webReplay').onclick = webPlay;
+$('backSend').onclick = () => { $('webDone').classList.add('open'); $('backSend').style.display = 'none'; };
+document.querySelector('[data-go="s-inv4"]').addEventListener('click', () => setTimeout(webPlay, 500));
+syncInvite(); webPlay();
+
+/* tapping anything with data-go jumps to that screen and flashes it */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go]'); if (!el) return;
+  const target = document.getElementById(el.dataset.go); if (!target) return;
+  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+  setTimeout(() => target.classList.remove('flash'), 1400);
+  if (el.dataset.go === 's-match') { const f = $('matchFrame'); f.src = 'onboarding.html?solo=8&t=' + Date.now(); }
+});
+function $(id) { return document.getElementById(id); }
+
+/* doodle as a chat message */
+let dpath = null;
+const dsvg = $('dsvg');
+const dpt = e => { const r = dsvg.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 292 / r.width), Math.round((e.clientY - r.top) * 190 / r.height)]; };
+dsvg.setAttribute('viewBox', '0 0 292 190');
+dsvg.addEventListener('pointerdown', e => { dsvg.setPointerCapture(e.pointerId); const [x,y] = dpt(e); dpath = document.createElementNS('http://www.w3.org/2000/svg','path'); dpath.setAttribute('stroke','#2b2622'); dpath.setAttribute('stroke-width',4); dpath.setAttribute('fill','none'); dpath.setAttribute('stroke-linecap','round'); dpath.setAttribute('stroke-linejoin','round'); dpath.setAttribute('d',`M${x} ${y}`); dsvg.appendChild(dpath); });
+dsvg.addEventListener('pointermove', e => { if (!dpath) return; const [x,y] = dpt(e); dpath.setAttribute('d', dpath.getAttribute('d') + ` L${x} ${y}`); });
+['pointerup','pointercancel'].forEach(ev => dsvg.addEventListener(ev, () => dpath = null));
+$('doodleBtn').onclick = () => $('dpad').classList.toggle('open');
+$('dCancel').onclick = () => $('dpad').classList.remove('open');
+$('dClear').onclick = () => dsvg.innerHTML = '';
+const TAILM = '<svg class="tail" viewBox="0 0 16 12"><path d="M1 0 L4 11 L13 0" stroke="#2b2622" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+function addBubble(inner) {
+  const b = document.createElement('div'); b.className = 'bubble mine'; b.innerHTML = inner + TAILM;
+  $('thread').appendChild(b); b.scrollIntoView({ block: 'nearest' });
+  b.closest('.scroll').scrollTop = 1e6;
+}
+$('dSend').onclick = () => {
+  if (!dsvg.children.length) return;
+  addBubble(`<svg class="dm" width="146" height="95" viewBox="0 0 292 190">${dsvg.innerHTML}</svg>`);
+  dsvg.innerHTML = ''; $('dpad').classList.remove('open');
+};
+function sendText() { const v = $('msgIn').value.trim(); if (!v) return; $('msgIn').value = ''; addBubble(v.replace(/</g,'&lt;')); }
+$('msgSend').onclick = sendText; $('msgIn').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
+</script>
+</body>
+</html>

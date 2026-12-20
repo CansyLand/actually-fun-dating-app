@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwritten font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Patrick+Hand&family=Gochi+Hand&family=Kalam&family=Shadows+Into+Light+Two&family=Architects+Daughter&family=Gaegu&family=Nanum+Pen+Script&family=Permanent+Marker&family=Covered+By+Your+Grace&family=Schoolbell&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: #ecebe6; color: #2b2622; padding: 40px 24px 80px; }
+  header { max-width: 1300px; margin: 0 auto 30px; }
+  header h1 { font-size: 28px; letter-spacing: -.5px; }
+  header p { color: #555; margin-top: 6px; max-width: 760px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; max-width: 1300px; margin: 0 auto; }
+  .card { background: #f4ecdc; border-radius: 22px; padding: 18px 18px 16px; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+  .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 12px; }
+  .meta span { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+  .gf { background: #dfe9f7; color: #3a6aa8; } .ios { background: #e6dcc8; color: #6c6055; }
+  .h, .bub, .pill, .yr { font-family: var(--f); }
+  .h { font-size: 28px; line-height: 1.1; }
+  .row { display: flex; margin-top: 12px; }
+  .bub { position: relative; isolation: isolate; padding: 8px 14px 9px; font-size: 17px; }
+  .bub::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fffdf6; border: 2.2px solid #2b2622; border-radius: 18px 14px 20px 12px / 14px 20px 12px 18px; filter: url(#rough); }
+  .bub.me { margin-left: auto; } .bub.me::before { background: #ffe9a8; }
+  .pills { gap: 8px; align-items: center; }
+  .pill { position: relative; isolation: isolate; padding: 6px 12px 7px; font-size: 15px; white-space: nowrap; }
+  .pill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fffdf6; border: 2px solid #2b2622; border-radius: 999px; filter: url(#rough); }
+  .pill.sel { color: #fff; } .pill.sel::before { background: #e0525e; }
+  .yr { margin-left: auto; font-size: 30px; }
+  .note { font-size: 12.5px; color: #6c6055; margin-top: 14px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<header>
+  <h1>Handwritten font options</h1>
+  <p>Each card shows the same headline, chat bubbles, Kiez pills and a birth year. The "Google Fonts" ones are free to use in the app and load from the internet here. The "built into iOS" ones only show on a Mac or iPhone.</p>
+</header>
+<div class="grid">
+<div class="card" style="--f:'Chalkboard SE', cursive">
+  <div class="meta"><b>Chalkboard SE</b><span class="ios">built into iOS</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">What the mockups use now. Friendly, very readable, a bit school-like.</p>
+</div>
+<div class="card" style="--f:'Caveat', cursive">
+  <div class="meta"><b>Caveat</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Quick pen handwriting. Feels like a real note. Needs a larger size.</p>
+</div>
+<div class="card" style="--f:'Patrick Hand', cursive">
+  <div class="meta"><b>Patrick Hand</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Neat marker print. Very readable in chat, still personal.</p>
+</div>
+<div class="card" style="--f:'Gochi Hand', cursive">
+  <div class="meta"><b>Gochi Hand</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Playful and loose, with a lot of character. Good for headings.</p>
+</div>
+<div class="card" style="--f:'Kalam', cursive">
+  <div class="meta"><b>Kalam</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Relaxed pen script. Calm, a bit more grown-up.</p>
+</div>
+<div class="card" style="--f:'Shadows Into Light Two', cursive">
+  <div class="meta"><b>Shadows Into Light Two</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Thin and airy, like a fineliner. Delicate, artsy.</p>
+</div>
+<div class="card" style="--f:'Architects Daughter', cursive">
+  <div class="meta"><b>Architects Daughter</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Technical-sketch caps. Feels like a designer's notebook.</p>
+</div>
+<div class="card" style="--f:'Gaegu', cursive">
+  <div class="meta"><b>Gaegu</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Soft, round and cute. Very warm, maybe a bit too sweet.</p>
+</div>
+<div class="card" style="--f:'Nanum Pen Script', cursive">
+  <div class="meta"><b>Nanum Pen Script</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Fast, narrow brush pen. Lots of energy, needs a big size.</p>
+</div>
+<div class="card" style="--f:'Permanent Marker', cursive">
+  <div class="meta"><b>Permanent Marker</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Thick marker, loud. Great for one-word headings, too heavy for chat.</p>
+</div>
+<div class="card" style="--f:'Covered By Your Grace', cursive">
+  <div class="meta"><b>Covered By Your Grace</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Messy, personal, a bit punk. Fits street art people.</p>
+</div>
+<div class="card" style="--f:'Schoolbell', cursive">
+  <div class="meta"><b>Schoolbell</b><span class="gf">Google Fonts · free</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Light and bouncy. Feels like a diary.</p>
+</div>
+<div class="card" style="--f:'Marker Felt', cursive">
+  <div class="meta"><b>Marker Felt</b><span class="ios">built into iOS</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Classic iOS marker. Recognizable, a bit dated.</p>
+</div>
+<div class="card" style="--f:'Noteworthy', cursive">
+  <div class="meta"><b>Noteworthy</b><span class="ios">built into iOS</span></div>
+  <div class="h">Draw with someone.<br>Right now.</div>
+  <div class="row"><div class="bub">your sun is way too happy 😂</div></div>
+  <div class="row"><div class="bub me">it's a Hamburg sun. rare.</div></div>
+  <div class="row pills"><span class="pill sel">St. Pauli 34</span><span class="pill">Eimsbüttel 12</span><span class="yr">1998</span></div>
+  <p class="note">Clean felt-tip. Readable and calm.</p>
+</div>
+</div>
+</body>
+</html>

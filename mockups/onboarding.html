@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding flow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "SF Pro Text", Helvetica, Arial, sans-serif; background: #ecebe6; color: #2b2622; padding: 40px 24px 80px; }
+  header { max-width: 1400px; margin: 0 auto 34px; }
+  header h1 { font-size: 28px; letter-spacing: -.5px; }
+  header p { color: #555; margin-top: 6px; max-width: 780px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 44px 28px; max-width: 1400px; margin: 0 auto; }
+  .item { display: flex; flex-direction: column; align-items: center; }
+  .label { width: 310px; margin-bottom: 12px; }
+  .label b { font-size: 15px; display: block; }
+  .label span { font-size: 12.5px; color: #555; line-height: 1.4; display: block; margin-top: 3px; }
+  .label em { font-style: normal; font-size: 11px; color: #8a7d6b; }
+
+  .phone { width: 310px; height: 650px; border-radius: 44px; border: 10px solid #111; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.18);
+    background-color: #f4ecdc;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 90px; height: 26px; background: #111; border-radius: 14px; z-index: 50; }
+  .in { position: absolute; inset: 0; padding: 50px 20px 26px; display: flex; flex-direction: column; }
+  .hand { font-family: "Chalkboard SE", "Marker Felt", "Comic Sans MS", cursive; }
+  h2.hand { font-size: 27px; line-height: 1.15; margin-top: 14px; }
+  .sub { font-size: 13px; color: #8a7d6b; margin-top: 6px; line-height: 1.4; }
+  .spacer { flex: 1; }
+  .cta { border: 0; border-radius: 999px; background: #2b2622; color: #fff; font-weight: 700; font-size: 15px; padding: 14px; cursor: pointer; width: 100%; box-shadow: 3px 3px 0 #e0525e; transition: opacity .3s; }
+  .cta.off { opacity: .3; pointer-events: none; }
+  .skip { text-align: center; font-size: 12px; color: #a89a85; margin-top: 10px; }
+  svg.pad { touch-action: none; cursor: crosshair; display: block; }
+
+  /* ---------- hand-drawn, boiling pills (same technique as chat bubbles) ---------- */
+  .sk { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 4px; padding: 7px 13px 8px; font-size: 13px; cursor: pointer; user-select: none; white-space: nowrap; transition: transform .2s, color .2s; font-family: "Chalkboard SE", "Marker Felt", "Comic Sans MS", cursive; }
+  .sk::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fffdf6; border: 2px solid #2b2622; border-radius: 999px 880px 960px 920px / 900px 999px 880px 960px; filter: url(#rough-a); transition: background .2s; }
+  .boil-b .sk::before { filter: url(#rough-b); }
+  .boil-c .sk::before { filter: url(#rough-c); }
+  .sk:hover { transform: rotate(-2deg) scale(1.04); }
+  .sk.sel { color: #fff; transform: rotate(-3deg) scale(1.08); }
+  .sk.sel::before { background: #e0525e; }
+  .sk.sel.y::before { background: #f2b134; } .sk.sel.y { color: #2b2622; }
+  .sk b { font-size: 10px; opacity: .65; font-family: -apple-system, Helvetica, sans-serif; }
+  .sk input { border: 0; background: transparent; font: inherit; width: 96px; outline: none; color: #2b2622; }
+  .pop { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { 0% { transform: scale(.3) rotate(-10deg); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+  /* progress: two tiny pencils draw toward each other */
+  .prog { height: 28px; display: block; }
+
+  /* 1 welcome */
+  .trace { position: relative; margin-top: 28px; height: 200px; }
+  .trace svg { position: absolute; inset: 0; }
+  .ok { text-align: center; font-size: 18px; height: 26px; opacity: 0; transition: opacity .3s; }
+  .ok.on { opacity: 1; }
+  .apple { border: 0; border-radius: 12px; background: #000; color: #fff; font-weight: 600; font-size: 15px; padding: 13px; width: 100%; cursor: pointer; margin-top: 10px; opacity: .25; transition: opacity .3s; }
+  .apple.on, .alt.on { opacity: 1; }
+  .alt { border: 2px solid #2b2622; background: transparent; border-radius: 12px; font-weight: 600; font-size: 14px; padding: 11px; width: 100%; margin-top: 8px; cursor: pointer; opacity: .25; transition: opacity .3s; }
+
+  /* 2 birth year wheel */
+  .wheel { margin-top: 18px; height: 170px; position: relative; overflow: hidden; cursor: ns-resize; touch-action: none; user-select: none;
+    mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+  .wheel .yr { position: absolute; left: 0; right: 0; text-align: center; font-size: 30px; color: #b8ad9d; transition: top .15s, font-size .15s, color .15s; }
+  .wheel .yr.cur { font-size: 54px; color: #2b2622; }
+  .wheel .mark { position: absolute; left: 70px; right: 70px; top: 116px; height: 8px; }
+  .age { text-align: center; font-size: 13px; color: #8a7d6b; }
+  .who { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+
+  /* 3 map */
+  .map { position: relative; margin-top: 14px; height: 340px; }
+  .elbe { position: absolute; left: -30px; right: -30px; top: 212px; height: 46px; background: #9ec5e0; border-radius: 50%; transform: rotate(-8deg); opacity: .6; }
+  .alster { position: absolute; left: 175px; top: 96px; width: 44px; height: 70px; background: #9ec5e0; border-radius: 45% 55% 50% 50%; opacity: .6; }
+  .map .sk { position: absolute; }
+  .gps { font-size: 12.5px; color: #3a7bd5; text-align: center; cursor: pointer; }
+
+  /* 4 self portrait */
+  .timer { position: absolute; right: 20px; top: 84px; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; background: conic-gradient(#e0525e var(--p, 100%), #e6dcc8 0); }
+  .timer div { width: 40px; height: 40px; border-radius: 50%; background: #f4ecdc; display: flex; align-items: center; justify-content: center; }
+  .frame { margin-top: 16px; background: #fffdf6; border-radius: 50%; width: 250px; height: 250px; align-self: center; box-shadow: 0 6px 18px rgba(90,70,40,.15), inset 0 0 0 3px #2b2622; overflow: hidden; }
+  .mini-colors { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+  .mini-colors i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18); cursor: pointer; }
+
+  /* 5 one photo */
+  .polaroid { margin: 30px auto 0; width: 220px; background: #fff; padding: 12px 12px 46px; box-shadow: 0 10px 24px rgba(0,0,0,.18); transform: rotate(-3deg); position: relative; cursor: pointer; }
+  .polaroid .ph { height: 220px; background: #e6dcc8; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #8a7d6b; font-size: 13px; gap: 6px; }
+  .polaroid .cap { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; font-size: 18px; color: #2b2622; }
+  .polaroid .cap input { font: inherit; color: inherit; border: 0; background: transparent; outline: none; width: 7.5ch; text-align: right; padding: 0; border-bottom: 1.5px dashed #c9bfa8; }
+  .polaroid .cap input:not(:placeholder-shown) { border-bottom-color: transparent; }
+  .polaroid .cap input::placeholder { color: #b5a993; }
+  .namehint { text-align: center; margin-top: 20px; font-family: "Chalkboard SE", cursive; font-size: 13px; color: #a89a85; animation: nh 1.4s ease-in-out infinite; }
+  @keyframes nh { 50% { transform: translateY(-3px); } }
+  .tape { position: absolute; top: -10px; left: 70px; width: 80px; height: 22px; background: rgba(242,177,52,.6); transform: rotate(4deg); }
+
+  /* 6 vibe */
+  .spotify { display: flex; gap: 12px; align-items: center; margin-top: 14px; background: #fffdf6; border-radius: 16px; padding: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(90,70,40,.12); }
+  .spotify small { display: block; color: #8a7d6b; font-size: 11.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px 8px; margin-top: 12px; }
+  .count { font-size: 11.5px; color: #8a7d6b; margin-top: 10px; }
+
+  /* 7 radar */
+  .radar { position: relative; margin: 22px auto 0; width: 230px; height: 230px; }
+  .radar .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #e0525e; animation: ping 2.4s ease-out infinite; opacity: 0; }
+  .radar .ring:nth-child(2) { animation-delay: .8s; } .radar .ring:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes ping { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+  .radar .me { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px; border-radius: 50%; background: #fffdf6; border: 3px solid #2b2622; overflow: hidden; }
+  .radar .p { position: absolute; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2); animation: float 3s ease-in-out infinite; }
+  .radar .p:nth-of-type(odd) { animation-delay: -1.5s; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .radar .p::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; background: #2ecc71; border: 2px solid #fff; }
+
+  /* 8 matching + surprise doodle */
+  .wait { transition: opacity .5s; }
+  .live { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .live.on { opacity: 1; pointer-events: auto; }
+  .live svg.pad { position: absolute; inset: 0; }
+  .ltop { position: absolute; top: 46px; left: 14px; right: 14px; display: flex; align-items: center; gap: 9px; font-size: 14px; pointer-events: none; }
+  .lav { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#f6a,#fc6); border: 2px solid #fff; filter: blur(2px); }
+  .lsub { font-size: 11px; color: #8a7d6b; }
+  .lcall { margin-left: auto; background: #2f9e6b; color: #fff; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 600; }
+  .hint { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 19px; color: #b8ad9d; opacity: 0; transition: opacity .8s; pointer-events: none; }
+  .hint.on { opacity: 1; }
+  .lbar { position: absolute; left: 14px; right: 14px; bottom: 22px; display: flex; justify-content: space-between; background: rgba(255,252,245,.92); border-radius: 22px; padding: 10px 14px; box-shadow: 0 4px 18px rgba(90,70,40,.15); }
+  .lbar i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18); cursor: pointer; }
+  .label a { color: #3a7bd5; text-decoration: none; }
+  .matchpad { position: relative; margin-top: 14px; background: #fffdf6; border-radius: 20px; height: 420px; box-shadow: 0 6px 18px rgba(90,70,40,.15); overflow: hidden; }
+  .matchpad svg { position: absolute; inset: 0; }
+  .search { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 12px; color: #8a7d6b; transition: opacity .3s; }
+  .search .spin { display: inline-block; width: 14px; height: 14px; border: 2px dashed #e0525e; border-radius: 50%; animation: spin 1.6s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #mine { transition: opacity 1.2s; }
+  .surprise path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.1s ease-out forwards; }
+  .surprise.fade { transition: opacity 1.4s; opacity: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .banner { position: absolute; left: 12px; right: 12px; top: 100px; text-align: center; font-size: 15px; opacity: 0; transform: translateY(-8px); transition: all .35s; }
+  .banner.on { opacity: 1; transform: none; }
+  .matchhead { display: flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 40px; }
+  .matchhead .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#f6a,#fc6); filter: blur(3px); flex-shrink: 0; }
+  /* ===== dark mood; drawing surfaces stay paper ===== */
+  .phone { background-color: #161412; color: #f4ecdc; }
+  .sub, .skip, .age, .count { color: #a89a85; }
+  .cta { background: #f4ecdc; color: #161412; }
+  .apple { background: #fff; color: #000; }
+  .alt { border-color: #f4ecdc; color: #f4ecdc; }
+  .trace { background: #f4ecdc; border-radius: 18px; }
+  .wheel .yr { color: #5b5045; } .wheel .yr.cur { color: #f4ecdc; }
+  .sk { color: #f4ecdc; }
+  .sk::before { background: #24211e; border-color: #e8dfcf; }
+  .sk.sel { color: #fff; } .sk.sel::before { background: #e0525e; border-color: #e0525e; }
+  .sk.sel.y { color: #161412; } .sk.sel.y::before { background: #f2b134; border-color: #f2b134; }
+  .sk input { color: #f4ecdc; }
+  .elbe, .alster { opacity: .45; }
+  .timer div { background: #161412; }
+  .spotify { background: #24211e; box-shadow: none; }
+  .radar .me { border-color: #f4ecdc; }
+  .radar .p { border-color: #161412; }
+  .gps { color: #7fb0f0; }
+  .preview { position: relative; margin-top: 16px; border-radius: 18px; background: #f4ecdc; transition: background .35s; transform: rotate(-1deg); }
+  .pname { position: absolute; right: 12px; bottom: 6px; font-size: 13px; color: #8a7d6b; }
+  .papers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 12px; margin-top: 18px; }
+  .paper { border: 0; aspect-ratio: 1; border-radius: 50%; cursor: pointer; position: relative; transition: transform .2s; padding: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .paper span { position: absolute; left: 0; right: 0; bottom: -17px; font-size: 10.5px; color: #a89a85; font-family: "Chalkboard SE", cursive; }
+  .paper.sel { transform: scale(1.1) rotate(-6deg); box-shadow: 0 0 0 3px #161412, 0 0 0 5px #f4ecdc; }
+  .paper.sel span { color: #f4ecdc; }
+
+  body.solo { padding: 0; background: transparent; }
+  body.solo header, body.solo .item, body.solo .label { display: none; }
+  body.solo .grid { display: block; }
+  body.solo #step8 { display: block; }
+  body.solo .phone { box-shadow: none; width: 342px; height: 722px; }
+  .fake { font-size: 11px; color: #3a7bd5; text-align: center; margin-top: 8px; cursor: pointer; }
+  /* the two pencils + heart boil like everything else */
+  svg.prog { filter: url(#rough-a); } .boil-b svg.prog { filter: url(#rough-b); } .boil-c svg.prog { filter: url(#rough-c); }
+  /* hand-drawn wobble on drawing previews, boils like the bubbles */
+  .preview svg, #selfEcho { filter: url(#rough-a); }
+  .boil-b .preview svg, .boil-b #selfEcho { filter: url(#rough-b); }
+  .boil-c .preview svg, .boil-c #selfEcho { filter: url(#rough-c); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough-a"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough-b"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough-c"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <symbol id="spotify" viewBox="0 0 168 168"><circle cx="84" cy="84" r="84" fill="#1DB954"/><path d="M40 62 C 74 52, 112 55, 132 70" stroke="#000" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M45 89 C 74 81, 106 84, 124 96" stroke="#000" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M50 114 C 74 108, 98 110, 116 120" stroke="#000" stroke-width="9" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+
+<header>
+  <h1>Onboarding flow · v2</h1>
+  <p>10 steps, about a minute. At the top, two tiny pencils draw toward each other with each step. When you match, they meet and draw a heart. While the app looks for a match, you can doodle a surprise. It's the first thing the other person sees when you connect, and it fades fast. Every screen is clickable.</p>
+</header>
+
+<div class="grid">
+
+<!-- 1 -->
+<div class="item">
+  <div class="label"><b>1 · Draw to start</b><span>No button. Trace the dotted line, and Sign in with Apple fades in.</span><em>~5 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <div class="hand" style="font-size:14px;color:#e0525e;margin-top:6px">scribble.</div>
+    <h2 class="hand">Draw with someone.<br>Right now.<br>Maybe fall in love.</h2>
+    <div class="trace">
+      <svg width="270" height="200"><path d="M20 150 C 60 40, 110 40, 135 110 S 210 180, 250 60" stroke="#c9bfa8" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/><circle cx="20" cy="150" r="8" fill="#e0525e"/><text x="34" y="176" font-size="12" fill="#a89a85">start here →</text></svg>
+      <svg class="pad" id="tracePad" width="270" height="200"></svg>
+    </div>
+    <div class="ok hand" id="traceOk">nice line. you're in ✏️</div>
+    <div class="spacer"></div>
+    <button class="apple" id="apple"> Continue with Apple</button>
+    <button class="alt" id="alt">Use phone number</button>
+    <div class="skip">18+ · Hamburg only for now</div>
+  </div></div>
+</div>
+
+<!-- 2 -->
+<div class="item">
+  <div class="label"><b>2 · Birth year + who</b><span>A handwritten year wheel (drag or scroll). Then three sketchy pills. No ruler, no crayons.</span><em>~5 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="1" width="270" height="28"></svg>
+    <h2 class="hand">Born in…</h2>
+    <div class="wheel hand" id="wheel"><svg class="mark" viewBox="0 0 170 8" preserveAspectRatio="none"><path d="M2 5 Q 40 1, 85 4 T 168 3" stroke="#e0525e" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="age">that makes you <b id="ageYrs">28</b></div>
+    <h2 class="hand" style="font-size:22px;margin-top:30px">I want to draw with…</h2>
+    <div class="who" id="who"><span class="sk">Women</span><span class="sk">Men</span><span class="sk sel">Everyone</span></div>
+    <div class="spacer"></div>
+    <button class="cta">Next →</button>
+  </div></div>
+</div>
+
+<!-- 3 -->
+<div class="item">
+  <div class="label"><b>3 · Your Kiez</b><span>Hand-drawn Hamburg with sketchy, boiling pills. The number is who's live there right now.</span><em>~3 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="2" width="270" height="28"></svg>
+    <h2 class="hand">Where's your Kiez?</h2>
+    <div class="map" id="map">
+      <div class="elbe"></div><div class="alster"></div>
+      <div class="hand" style="position:absolute;left:96px;top:240px;font-size:11px;color:#4a7ea0;transform:rotate(-8deg)">~ Elbe ~</div>
+      <span class="sk" style="left:0;top:24px">Eimsbüttel <b>12</b></span>
+      <span class="sk" style="left:148px;top:14px">Winterhude <b>7</b></span>
+      <span class="sk" style="left:42px;top:82px">Schanze <b>21</b></span>
+      <span class="sk" style="left:176px;top:132px">St. Georg <b>9</b></span>
+      <span class="sk" style="left:0;top:142px">Ottensen <b>8</b></span>
+      <span class="sk sel" style="left:84px;top:186px;z-index:2">St. Pauli <b>34</b></span>
+      <span class="sk" style="left:0;top:206px">Altona <b>15</b></span>
+      <span class="sk" style="left:140px;top:258px">HafenCity <b>4</b></span>
+      <span class="sk" style="left:30px;top:296px">Wilhelmsburg <b>6</b></span>
+    </div>
+    <div class="gps">📍 use my location instead</div>
+    <div class="spacer"></div>
+    <button class="cta" id="kiezCta">St. Pauli it is →</button>
+  </div></div>
+</div>
+
+<!-- 4 -->
+<div class="item">
+  <div class="label"><b>4 · Pick your paper</b><span>Your favorite color becomes the paper behind your self-portrait and profile, so not everyone is white. Only soft paper tints: every pen color stays as readable as on cream (checked: all within ~10% contrast of cream).</span><em>~3 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="3" width="270" height="28"></svg>
+    <h2 class="hand">Pick your paper</h2>
+    <div class="sub">It sits behind your doodles. Every pen looks good on it.</div>
+    <div class="preview" id="paperPrev"><svg viewBox="0 0 270 150" width="100%" height="150"><path d="M20 110 C 60 40, 100 40, 130 100 S 200 150, 250 60" stroke="#2b2622" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 40 q 15 -15 30 0 t 30 0" stroke="#e0525e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 30 L 220 40" stroke="#3a7bd5" stroke-width="4" stroke-linecap="round"/><circle cx="205" cy="105" r="14" stroke="#f2b134" stroke-width="4" fill="none"/><path d="M60 130 L 110 125" stroke="#3f9e78" stroke-width="4" stroke-linecap="round"/></svg><span class="hand pname" id="pName">Cream</span></div>
+    <div class="papers"><button class="paper sel" data-c="#f4ecdc" style="background:#f4ecdc"><span>Cream</span></button><button class="paper" data-c="#f5dcd6" style="background:#f5dcd6"><span>Blush</span></button><button class="paper" data-c="#f6e0c8" style="background:#f6e0c8"><span>Peach</span></button><button class="paper" data-c="#f3ebc4" style="background:#f3ebc4"><span>Butter</span></button><button class="paper" data-c="#d9ebdf" style="background:#d9ebdf"><span>Mint</span></button><button class="paper" data-c="#d8e6f0" style="background:#d8e6f0"><span>Sky</span></button><button class="paper" data-c="#e4ddf0" style="background:#e4ddf0"><span>Lilac</span></button><button class="paper" data-c="#e1e6d3" style="background:#e1e6d3"><span>Sage</span></button></div>
+    <div class="spacer"></div>
+    <button class="cta" id="paperCta">Cream it is →</button>
+  </div></div>
+</div>
+
+<!-- 5 -->
+<div class="item">
+  <div class="label"><b>5 · 15-second self-portrait</b><span>People see this doodle first, not your photo. The timer starts when you touch the canvas.</span><em>~15 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="4" width="270" height="28"></svg>
+    <div class="timer" id="timer"><div class="hand" id="tnum">15</div></div>
+    <h2 class="hand">Draw yourself.<br>15 seconds.</h2>
+    <div class="sub">The worse, the better.</div>
+    <div class="frame"><svg class="pad" id="selfPad" width="250" height="250"></svg></div>
+    <div class="mini-colors" id="selfColors"><i style="background:#2b2622"></i><i style="background:#e0525e"></i><i style="background:#3a7bd5"></i><i style="background:#f2b134"></i><i style="background:#3f9e78"></i></div>
+    <div class="spacer"></div>
+    <button class="cta" id="selfCta">Start drawing to begin</button>
+  </div></div>
+</div>
+
+<!-- 6 -->
+<div class="item">
+  <div class="label"><b>6 · One photo</b><span>One polaroid. You write your first name on it by hand, like on a real one. The age comes from your birth year.</span><em>~6 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="5" width="270" height="28"></svg>
+    <h2 class="hand">One photo.<br>Make it count.</h2>
+    <div class="polaroid" id="polaroid"><div class="tape"></div><div class="ph" id="ph"><span style="font-size:30px">＋</span>tap to add</div><div class="cap hand"><input id="nameIn" placeholder="your name" maxlength="14" autocomplete="given-name"><span id="ageTxt">, 28</span></div></div>
+    <div class="spacer"></div>
+    <div class="namehint" id="nameHint">↑ write your first name on it</div>
+    <button class="cta off" id="photoCta">Add a photo</button>
+  </div></div>
+</div>
+
+<!-- 7 -->
+<div class="item">
+  <div class="label"><b>7 · Your anthem + what you make</b><span>Spotify song for your profile. Then 3 sketchy pills, or write your own.</span><em>~10 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="6" width="270" height="28"></svg>
+    <h2 class="hand">Your anthem</h2>
+    <div class="spotify" id="anthem"><svg width="44" height="44"><use href="#spotify"/></svg><div><b id="anT">Pick a song</b><small id="anA">connect Spotify · tap to choose</small></div></div>
+    <h2 class="hand" style="font-size:22px;margin-top:20px">You make…</h2>
+    <div class="chips" id="chips">
+      <span class="sk y">Illustration</span><span class="sk y">Music</span><span class="sk y">Tattoo</span><span class="sk y">Photography</span><span class="sk y">Ceramics</span><span class="sk y">Street art</span><span class="sk y">Film</span><span class="sk y">Dance</span><span class="sk y">Fashion</span><span class="sk y">Bad doodles</span><span class="sk y" id="own">＋ write your own</span>
+    </div>
+    <div class="count" id="chipCount">pick 3</div>
+    <div class="spacer"></div>
+    <button class="cta off" id="vibeCta">Almost there →</button>
+  </div></div>
+</div>
+
+<!-- 8 -->
+<div class="item">
+  <div class="label"><b>8 · Who's out there</b><span>A playful count of who's live in your Kiez, then one tap to start matching.</span><em>~2 s</em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" data-step="7" width="270" height="28"></svg>
+    <h2 class="hand" id="lonely">34 lonely pencils in St. Pauli are looking to hook up</h2>
+    <div class="radar">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="me"><svg id="selfEcho" width="70" height="70" viewBox="0 0 250 250"></svg></div>
+      <div class="p" style="left:10px;top:40px;background:linear-gradient(135deg,#f6a,#fc6)"></div>
+      <div class="p" style="left:170px;top:20px;background:linear-gradient(135deg,#06d6a0,#118ab2)"></div>
+      <div class="p" style="left:186px;top:150px;background:linear-gradient(135deg,#b07cf0,#3a7bd5)"></div>
+      <div class="p" style="left:30px;top:170px;background:linear-gradient(135deg,#f2b134,#e0525e)"></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="cta">Pencil me in ✏️</button>
+    <div class="skip">or warm up on the Hamburg wall first</div>
+  </div></div>
+</div>
+
+<!-- 9 -->
+<div class="item" id="step8">
+  <div class="label"><b>9 · Doodle while matching</b><span>Black pen only. The pencils draw a heart on a loop while you wait. No button: once you stop doodling, a match comes (here after 2.5 s).</span><em>~5–20 s · <a href="#" id="fake">simulate a match →</a></em></div>
+  <div class="phone"><div class="notch"></div><div class="in">
+    <svg class="prog" id="finalProg" width="270" height="28" style="overflow:visible"></svg>
+    <h2 class="hand" style="font-size:25px">Doodle what's on your mind</h2>
+    <div class="sub">Whoever you match with sees it first. Then it's gone.</div>
+    <div class="matchpad">
+      <svg class="pad" id="matchPad" width="270" height="420"><g id="hintG"><path id="hintLine" d="M139.0 210.0 L139.4 210.6 L139.6 211.3 L139.7 212.1 L139.6 213.0 L139.3 213.9 L138.8 214.7 L138.1 215.5 L137.3 216.3 L136.2 216.9 L135.0 217.3 L133.7 217.6 L132.2 217.7 L130.7 217.6 L129.2 217.2 L127.8 216.5 L126.4 215.6 L125.1 214.5 L124.1 213.2 L123.2 211.7 L122.7 210.0 L122.4 208.2 L122.5 206.3 L122.9 204.4 L123.7 202.6 L124.8 200.8 L126.3 199.2 L128.1 197.8 L130.2 196.6 L132.5 195.7 L135.0 195.2 L137.6 195.0 L140.4 195.2 L143.1 195.8 L145.7 196.8 L148.1 198.2 L150.4 199.9 L152.3 202.1 L153.9 204.5 L155.0 207.1 L155.7 210.0 L155.8 213.0 L155.4 216.0 L154.5 219.0 L153.1 221.8 L151.1 224.5 L148.6 226.9 L145.7 228.9 L142.4 230.5 L138.8 231.7 L135.0 232.3 L131.1 232.4 L127.1 232.0 L123.2 230.9 L119.4 229.3 L116.0 227.1 L112.9 224.5 L110.3 221.3 L108.2 217.8 L106.8 214.0 L106.0 210.0 L105.9 205.9 L106.6 201.7 L108.0 197.6 L110.2 193.8 L113.0 190.2 L116.5 187.1 L120.5 184.4 L125.0 182.3 L129.9 180.9 L135.0 180.2 L140.3 180.1 L145.5 180.9 L150.6 182.4 L155.5 184.6 L159.9 187.6 L163.9 191.1 L167.2 195.3 L169.7 199.8 L171.5 204.8 L172.3 210.0 L172.3 215.3 L171.3 220.6 L169.4 225.8 L166.6 230.6 L162.9 235.1 L158.4 239.0 L153.3 242.3 L147.6 244.8 L141.4 246.5 L135.0 247.3 L128.4 247.3 L121.9 246.2 L115.6 244.3 L109.6 241.4 L104.2 237.7 L99.4 233.3 L95.4 228.1 L92.4 222.5 L90.3 216.4 L89.3 210.0 L89.5 203.5 L90.8 197.1 L93.2 190.8 L96.7 185.0 L101.2 179.6 L106.7 174.9 L112.9 171.0 L119.9 168.1 L127.3 166.1 L135.0 165.2 L142.9 165.3 L150.7 166.6 L158.2 169.0 L165.3 172.5 L171.7 177.0 L177.3 182.3 L182.0 188.4 L185.6 195.2 L187.9 202.5 L189.0 210.0" stroke="#c9bfa8" stroke-width="4" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><g id="hintPen"><rect x="-26" y="-4" width="20" height="8" fill="#f2b134" stroke="#2b2622" stroke-width="1.2"/><rect x="-30" y="-4" width="4" height="8" fill="#e88a9a"/><path d="M-6 -4 L4 0 L-6 4 Z" fill="#e8c9a0" stroke="#2b2622" stroke-width="1.2"/><path d="M0 -1.5 L4 0 L0 1.5 Z" fill="#2b2622"/></g><text x="135" y="290" text-anchor="middle" font-size="13" fill="#a89a85" font-family="Chalkboard SE, cursive">doodle time</text></g><g id="mine"></g></svg>
+      <div class="search" id="search"><span class="spin"></span>looking in St. Pauli…</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 10 -->
+<div class="item" id="step9">
+  <div class="label"><b>10 · Match: straight onto the canvas</b><span>The drawing screen you already have. It opens with Mila's surprise doodle, which fades after a moment. Then it's a normal session.</span><em><a href="#" id="replay">replay the match →</a></em></div>
+  <iframe id="canvasFrame" src="drawing-screen-v2.html?match=1" title="Drawing screen after a match" style="width:342px;height:722px;border:0;overflow:hidden" scrolling="no"></iframe>
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+/* ?solo=8 → only step 8, used inside app-screens.html */
+if (new URLSearchParams(location.search).get('solo') === '8') document.body.classList.add('solo');
+const NS = 'http://www.w3.org/2000/svg';
+
+/* boil: swap rough filters for a hand-drawn animation */
+const boil = ['', 'boil-b', 'boil-c']; let bi = 0;
+setInterval(() => { document.body.classList.remove('boil-b','boil-c'); bi = (bi+1) % 3; if (boil[bi]) document.body.classList.add(boil[bi]); }, 160);
+
+/* progress: two tiny pencils drawing toward the middle */
+const TOTAL = 8;
+function pencil(x, dir, color) { // dir 1 = points right
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('transform', `translate(${x} 14) scale(${dir} 1) rotate(-25)`);
+  g.innerHTML = `<rect x="-22" y="-3" width="15" height="6" fill="#f2b134" stroke="#2b2622" stroke-width="1"/><rect x="-25" y="-3" width="3" height="6" fill="#e88a9a"/><path d="M-7 -3 L0 0 L-7 3 Z" fill="#e8c9a0" stroke="#2b2622" stroke-width="1"/><path d="M-2 -1 L0 0 L-2 1Z" fill="${color}"/>`;
+  return g;
+}
+function wavy(x1, x2) { let d = `M${x1} 14`; const n = Math.max(1, Math.round(Math.abs(x2 - x1) / 14)); for (let i = 1; i <= n; i++) { const x = x1 + (x2 - x1) * i / n; d += ` Q ${x - (x2-x1)/n/2} ${i % 2 ? 9 : 19}, ${x} 14`; } return d; }
+function drawProg(svg, frac, heart = 0, fill = false) {
+  svg.innerHTML = '';
+  const W = 270, mid = W / 2, reach = (mid - 14) * Math.min(frac, 1);
+  const l = document.createElementNS(NS, 'path'); l.setAttribute('d', wavy(6, 6 + reach)); l.setAttribute('stroke', '#e0525e');
+  const r = document.createElementNS(NS, 'path'); r.setAttribute('d', wavy(W - 6, W - 6 - reach)); r.setAttribute('stroke', '#3a7bd5');
+  [l, r].forEach(p => { p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', 2.5); p.setAttribute('stroke-linecap', 'round'); svg.appendChild(p); });
+  if (heart > 0) {
+    const h = document.createElementNS(NS, 'path');
+    h.setAttribute('d', `M${mid} 26 C ${mid-24} 13, ${mid-14} -2, ${mid} 9 C ${mid+14} -2, ${mid+24} 13, ${mid} 26`);
+    h.setAttribute('pathLength', 100); h.setAttribute('stroke-dasharray', 100); h.setAttribute('stroke-dashoffset', 100 - 100 * Math.min(heart, 1));
+    h.setAttribute('fill', fill ? '#e0525e' : 'none'); h.setAttribute('stroke', '#e0525e'); h.setAttribute('stroke-width', 2.5); h.setAttribute('stroke-linecap', 'round');
+    h.style.transition = 'fill .4s';
+    svg.appendChild(h);
+  } else {
+    svg.appendChild(pencil(6 + reach, 1, '#e0525e'));
+    svg.appendChild(pencil(W - 6 - reach, -1, '#3a7bd5'));
+  }
+}
+
+document.querySelectorAll('.prog').forEach(s => { if (s.dataset.step) drawProg(s, +s.dataset.step / TOTAL); });
+
+/* drawing pads */
+function makePad(svg, opts = {}) {
+  let path = null, color = opts.color || '#2b2622';
+  const target = opts.target || svg;
+  const pt = e => { const r = svg.getBoundingClientRect(); return [Math.round(e.clientX - r.left), Math.round(e.clientY - r.top)]; };
+  svg.addEventListener('pointerdown', e => {
+    if (opts.locked && opts.locked()) return;
+    svg.setPointerCapture(e.pointerId); const [x,y] = pt(e);
+    path = document.createElementNS(NS, 'path');
+    path.setAttribute('stroke', color); path.setAttribute('stroke-width', opts.width || 4); path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round'); path.setAttribute('d', `M${x} ${y}`);
+    target.appendChild(path); opts.onStart && opts.onStart();
+  });
+  svg.addEventListener('pointermove', e => { if (!path) return; const [x,y] = pt(e); path.setAttribute('d', path.getAttribute('d') + ` L${x} ${y}`); });
+  ['pointerup','pointercancel'].forEach(ev => svg.addEventListener(ev, () => { if (path) opts.onEnd && opts.onEnd(path); path = null; }));
+  return { setColor: c => color = c };
+}
+
+/* 1 · trace */
+makePad($('tracePad'), { color: '#e0525e', width: 6, onEnd: p => {
+  if (p.getTotalLength() > 120) ['traceOk','apple','alt'].forEach(id => $(id).classList.add('on'));
+}});
+
+/* 2 · year wheel */
+const wheel = $('wheel'); let year = 1998;
+const rows = [];
+for (let i = -2; i <= 2; i++) { const d = document.createElement('div'); d.className = 'yr'; wheel.appendChild(d); rows.push(d); }
+function renderWheel() {
+  rows.forEach((d, i) => { const off = i - 2; d.textContent = year + off; d.className = 'yr' + (off === 0 ? ' cur' : ''); d.style.top = (off === 0 ? 52 : 66 + off * 40 + (off < 0 ? -10 : 18)) + 'px'; });
+  $('ageYrs').textContent = 2026 - year;
+}
+function setYear(y) { year = Math.max(1960, Math.min(2008, y)); renderWheel(); if (window.syncAge) syncAge(); }
+renderWheel();
+let dragY = null, startYear;
+wheel.addEventListener('pointerdown', e => { wheel.setPointerCapture(e.pointerId); dragY = e.clientY; startYear = year; });
+wheel.addEventListener('pointermove', e => { if (dragY !== null) setYear(startYear - Math.round((e.clientY - dragY) / 28)); });
+wheel.addEventListener('pointerup', () => dragY = null);
+wheel.addEventListener('wheel', e => { e.preventDefault(); setYear(year + Math.sign(e.deltaY)); }, { passive: false });
+$('who').querySelectorAll('.sk').forEach(s => s.onclick = () => { $('who').querySelectorAll('.sk').forEach(x => x.classList.remove('sel')); s.classList.add('sel'); });
+
+/* 3 · map */
+let kiez = 'St. Pauli', kiezN = 34;
+document.querySelectorAll('#map .sk').forEach(k => k.onclick = () => {
+  document.querySelectorAll('#map .sk').forEach(x => { x.classList.remove('sel'); x.style.zIndex = ''; });
+  k.classList.add('sel'); k.style.zIndex = 2;
+  kiez = k.firstChild.textContent.trim(); kiezN = k.querySelector('b').textContent;
+  $('kiezCta').textContent = kiez + ' it is →';
+  $('lonely').textContent = `${kiezN} lonely pencils in ${kiez} are looking to hook up`;
+  document.querySelector('#search').lastChild.textContent = `looking in ${kiez}…`;
+});
+
+/* 4 · paper color */
+document.querySelectorAll('.paper').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.paper').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+  const c = b.dataset.c, n = b.querySelector('span').textContent;
+  $('paperPrev').style.background = c; $('pName').textContent = n; $('paperCta').textContent = n + ' it is →';
+  document.querySelector('.frame').style.background = c;
+  document.querySelector('.radar .me').style.background = c;
+});
+
+/* 5 · self portrait */
+let left = 15, timer = null, done = false;
+const self = makePad($('selfPad'), { width: 5, locked: () => done, onStart: () => {
+  if (timer) return;
+  $('selfCta').textContent = 'Keep going…'; $('selfCta').classList.add('off');
+  timer = setInterval(() => {
+    left--; $('tnum').textContent = left; $('timer').style.setProperty('--p', (left / 15 * 100) + '%');
+    if (left <= 0) { clearInterval(timer); done = true; $('tnum').textContent = '✓'; $('selfCta').textContent = 'Masterpiece. Next →'; $('selfCta').classList.remove('off'); $('selfEcho').innerHTML = $('selfPad').innerHTML; }
+  }, 1000);
+}});
+document.querySelectorAll('#selfColors i').forEach(i => i.onclick = () => self.setColor(i.style.background));
+
+/* 5 · photo */
+let hasPhoto = false;
+function photoReady() {
+  const n = $('nameIn').value.trim();
+  $('nameIn').style.width = Math.max(n.length, 4) + 1.5 + 'ch';
+  $('nameHint').style.visibility = n ? 'hidden' : 'visible';
+  const ok = hasPhoto && n;
+  $('photoCta').textContent = !hasPhoto ? 'Add a photo' : !n ? 'Now your name' : `Hi ${n} →`;
+  $('photoCta').classList.toggle('off', !ok);
+}
+$('nameIn').addEventListener('click', e => e.stopPropagation());
+$('nameIn').addEventListener('input', photoReady);
+$('polaroid').onclick = () => {
+  hasPhoto = true;
+  $('ph').innerHTML = ''; $('ph').style.background = 'radial-gradient(circle at 50% 38%, #e8b48a 0 22%, transparent 23%), radial-gradient(ellipse at 50% 95%, #3a7bd5 0 38%, transparent 39%), linear-gradient(#cfe0d6, #f4ecdc)';
+  photoReady(); if (!$('nameIn').value) $('nameIn').focus();
+};
+window.syncAge = function syncAge() { $('ageTxt').textContent = ', ' + (2026 - year); }
+
+/* 6 · anthem + pills + write your own */
+const songs = [['Midnight City','M83'],['Nightcall','Kavinsky'],['Kerala','Bonobo'],['Bloodflows','SOHN']]; let si = -1;
+$('anthem').onclick = () => { si = (si + 1) % songs.length; $('anT').textContent = songs[si][0]; $('anA').textContent = songs[si][1] + ' · tap to change'; checkVibe(); };
+function bindChip(c) {
+  c.onclick = () => {
+    if (c.id === 'own') return;
+    if (!c.classList.contains('sel') && document.querySelectorAll('#chips .sk.sel').length >= 3) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); return; }
+    c.classList.toggle('sel'); checkVibe();
+  };
+}
+document.querySelectorAll('#chips .sk').forEach(bindChip);
+$('own').onclick = () => {
+  const own = $('own'); if (own.querySelector('input')) return;
+  own.innerHTML = '<input placeholder="e.g. zines" maxlength="18">'; const inp = own.querySelector('input'); inp.focus();
+  const commit = () => {
+    const v = inp.value.trim();
+    own.innerHTML = '＋ write your own';
+    if (!v) return;
+    const c = document.createElement('span'); c.className = 'sk y pop'; c.textContent = v;
+    $('chips').insertBefore(c, own); bindChip(c);
+    if (document.querySelectorAll('#chips .sk.sel').length < 3) c.classList.add('sel');
+    checkVibe();
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') commit(); });
+  inp.addEventListener('blur', commit);
+};
+function checkVibe() {
+  const n = document.querySelectorAll('#chips .sk.sel').length;
+  $('chipCount').textContent = n < 3 ? `pick ${3 - n} more` : 'perfect';
+  $('vibeCta').classList.toggle('off', !(n === 3 && si >= 0));
+}
+
+/* 8 · doodle while matching: pencils-to-heart loops, then straight onto the canvas */
+let matched = false, matchTimer = null, t0 = performance.now(), loopId, hinting = true;
+/* pencil hint: a pencil draws a line on the empty pad until you touch it */
+(function hintLoop(now) {
+  if (!hinting) return;
+  const line = $('hintLine'), pen = $('hintPen');
+  const t = (((now || 0) - t0) / 1000) % 3.6, f = Math.max(0, Math.min(t / 2.6, 1));
+  line.setAttribute('stroke-dashoffset', 100 - 100 * f);
+  const pt = line.getPointAtLength(line.getTotalLength() * f);
+  pen.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(-35)`);
+  $('hintG').style.opacity = t > 3 ? Math.max(0, 1 - (t - 3) / .6) : 1;
+  requestAnimationFrame(hintLoop);
+})();
+function loop(now) {
+  const t = ((now - t0) / 1000) % 4.2;           // 2s lines meet, 1.2s heart, 1s hold
+  if (t < 2) drawProg($('finalProg'), t / 2);
+  else if (t < 3.2) drawProg($('finalProg'), 1, (t - 2) / 1.2);
+  else drawProg($('finalProg'), 1, 1, true);
+  if (!matched) loopId = requestAnimationFrame(loop);
+}
+loopId = requestAnimationFrame(loop);
+makePad($('matchPad'), { color: '#2b2622', width: 4, target: $('mine'), locked: () => matched, onStart: () => { if (hinting) { hinting = false; $('hintG').remove(); } },
+  onEnd: () => { clearTimeout(matchTimer); matchTimer = setTimeout(match, 2500); } });
+$('fake').onclick = e => { e.preventDefault(); match(); };
+function match() {
+  if (matched) return; matched = true; cancelAnimationFrame(loopId);
+  drawProg($('finalProg'), 1, 1, true);
+  $('search').innerHTML = "<b style='color:#e0525e'>It's a match!</b> Your doodle just landed on Mila's screen.";
+  setTimeout(() => {
+    $('canvasFrame').src = 'drawing-screen-v2.html?match=1&t=' + Date.now();
+    if (!document.body.classList.contains('solo')) $('step9').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 1200);
+}
+$('replay').onclick = e => { e.preventDefault(); $('canvasFrame').src = 'drawing-screen-v2.html?match=1&t=' + Date.now(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# album covers are copyrighted: scripts/fetch-covers.sh downloads them
+mockups/assets/covers/
+*.log

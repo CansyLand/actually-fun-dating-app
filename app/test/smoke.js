@@ -1,0 +1,53 @@
+// Two fake phones: they get matched, see each other's strokes and chat, then one leaves.
+// Usage: start the server, then `npm test` (or URL=ws://host/ws npm test)
+const WebSocket = require('ws');
+const URL = process.env.URL || `ws://localhost:${process.env.PORT || 3000}/ws`;
+const fail = m => { console.error('FAIL:', m); process.exit(1); };
+setTimeout(() => fail('timeout'), 8000);
+
+function phone(name) {
+  const ws = new WebSocket(URL), inbox = [];
+  const waiters = [];
+  ws.on('message', d => { const m = JSON.parse(d); inbox.push(m); [...waiters].forEach(w => w()); });
+  const next = t => new Promise(r => { const chk = () => { const i = inbox.findIndex(m => m.t === t); if (i >= 0) { waiters.splice(waiters.indexOf(chk), 1); r(inbox.splice(i, 1)[0]); } }; waiters.push(chk); chk(); });
+  const send = m => ws.send(JSON.stringify(m));
+  return { ws, next, send, open: new Promise(r => ws.on('open', r)), name };
+}
+
+(async () => {
+  const a = phone('Ana'), b = phone('Ben');
+  await Promise.all([a.open, b.open]);
+  await a.next('hi'); await b.next('hi');
+  a.send({ t: 'join', name: 'Ana', paper: '#d9ebdf', kiez: 'Altona', portrait: [] });
+  b.send({ t: 'join', name: 'Ben', paper: '#f5dcd6', kiez: 'Schanze', portrait: [] });
+  a.send({ t: 'look', doodle: [{ c: '#2b2622', pts: [[10, 10], [50, 50]] }] });
+  await a.next('waiting');
+  b.send({ t: 'look', doodle: [] });
+  const [ma, mb] = await Promise.all([a.next('matched'), b.next('matched')]);
+  if (ma.partner.name !== 'Ben' || mb.partner.name !== 'Ana') fail('wrong partner');
+  if (mb.surprise.length !== 1) fail('surprise doodle missing');
+  if (ma.prompt !== mb.prompt) fail('prompts differ');
+  console.log('ok  matched, both see the same prompt and the surprise doodle');
+
+  a.send({ t: 's', id: 'x-1', c: '#e0525e', w: 9, pt: [100, 100] });
+  a.send({ t: 'p', id: 'x-1', pts: [[110, 110], [120, 130]] });
+  const s = await b.next('s'), p = await b.next('p');
+  if (s.id !== 'x-1' || p.pts.length !== 2) fail('stroke not relayed');
+  console.log('ok  strokes arrive live');
+
+  b.send({ t: 'chat', text: '  hi ana <b>!</b>  ' });
+  const c = await a.next('chat'); if (c.text !== 'hi ana <b>!</b>') fail('chat: ' + c.text);
+  console.log('ok  chat arrives (trimmed; the client shows it as plain text)');
+
+  a.send({ t: 'leave' });
+  const e = await b.next('ended'); if (e.reason !== 'pen') fail('leave not sent');
+  console.log('ok  pen down reaches the partner');
+
+  a.send({ t: 'again' }); b.send({ t: 'again' });
+  await Promise.all([a.next('matched'), b.next('matched')]);
+  console.log('ok  both said "draw again" → new canvas');
+
+  a.ws.close(); const g = await b.next('ended'); if (g.reason !== 'gone') fail('disconnect not noticed');
+  console.log('ok  a dropped connection ends the session');
+  b.ws.close(); process.exit(0);
+})().catch(e => fail(e.message));

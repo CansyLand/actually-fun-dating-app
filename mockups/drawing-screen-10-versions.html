@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing screen – 10 versions</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "SF Pro Text", Helvetica, Arial, sans-serif; background: #ecebe6; color: #1a1a1a; padding: 40px 24px 80px; }
+  header { max-width: 1400px; margin: 0 auto 36px; }
+  header h1 { font-size: 28px; letter-spacing: -0.5px; }
+  header p { color: #555; margin-top: 6px; max-width: 760px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 44px 28px; max-width: 1400px; margin: 0 auto; }
+  .item { display: flex; flex-direction: column; align-items: center; }
+  .label { width: 300px; margin-bottom: 12px; }
+  .label b { font-size: 15px; display: block; }
+  .label span { font-size: 12.5px; color: #555; line-height: 1.4; display: block; margin-top: 3px; }
+  .phone { width: 300px; height: 630px; border-radius: 44px; border: 10px solid #111; background: #fff; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.18); }
+  .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; background: #111; border-radius: 14px; z-index: 50; }
+  .abs { position: absolute; }
+  .row { display: flex; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; display: inline-block; box-shadow: 0 0 0 3px rgba(46,204,113,.25); }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background-size: cover; flex-shrink: 0; }
+  .sw { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex-shrink: 0; }
+  .lock { position: relative; opacity: .45; }
+  .lock::after { content: "🔒"; position: absolute; font-size: 9px; right: -4px; bottom: -4px; }
+  svg.draw { touch-action: none; cursor: crosshair; display: block; }
+  .pill { border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+  .tiny { font-size: 11px; }
+  .btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .hint { text-align: center; color: #777; font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Main drawing screen: 10 versions</h1>
+  <p>Static mockups for picking a direction. Every canvas is live, so you can draw on it with mouse or finger. Same building blocks in each: the shared canvas, a sign that your partner is live now, voice, Spotify DJ, chat, colors and stamps (locked ones = paid), and a game mechanic.</p>
+</header>
+
+<div class="grid">
+
+<!-- 1 CLASSIC -->
+<div class="item">
+  <div class="label"><b>1 · Clean classic</b><span>Full-screen canvas. Partner and call status on top, tools at the bottom. Safest, most familiar.</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="abs row" style="top:44px;left:14px;right:14px;justify-content:space-between">
+      <div class="row" style="gap:8px"><div class="avatar" style="background:linear-gradient(135deg,#f6a,#fc6)"></div><div><div style="font-weight:600;font-size:14px">Mila, 26</div><div class="tiny" style="color:#2a9"><span class="dot" style="width:6px;height:6px"></span> live · drawing now</div></div></div>
+      <div class="row" style="gap:6px"><div class="btn" style="background:#f2f2f2">💬</div><div class="btn" style="background:#2ecc71;color:#fff">🎙</div></div>
+    </div>
+    <svg class="draw abs" style="top:92px;left:0" width="280" height="400"><path d="M40 300 C 80 200, 140 360, 200 240 S 250 150, 240 120" stroke="#ff4d6d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="90" cy="120" r="34" stroke="#3a86ff" stroke-width="4" fill="none"/></svg>
+    <div class="abs" style="left:96px;top:250px;background:#3a86ff;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px">Mila ✏️</div>
+    <div class="abs" style="bottom:0;left:0;right:0;padding:12px 14px 22px;border-top:1px solid #eee;background:#fff">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="tiny" style="color:#888">♫ Bonobo – Kerala</span><span class="tiny" style="color:#888">🔥 Streak 4</span></div>
+      <div class="row" style="gap:9px"><div class="sw" style="background:#111"></div><div class="sw" style="background:#ff4d6d"></div><div class="sw" style="background:#3a86ff"></div><div class="sw" style="background:#ffbe0b"></div><div class="sw lock" style="background:linear-gradient(45deg,#f0f,#0ff)"></div><div class="sw lock" style="background:gold"></div><span style="margin-left:auto;font-size:18px">⭐ ↩︎</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 SPLIT / EXQUISITE CORPSE -->
+<div class="item">
+  <div class="label"><b>2 · Split body (exquisite corpse)</b><span>Each person draws half of a creature without seeing the other half. Then reveal together. Built-in laugh moment.</span></div>
+  <div class="phone" style="background:#fffaf0"><div class="notch"></div>
+    <div class="abs" style="top:46px;left:0;right:0;text-align:center"><div style="font-size:12px;color:#a67c00;font-weight:700;letter-spacing:1px">ROUND 2 · DRAW THE LEGS</div><div style="font-size:11px;color:#777;margin-top:2px">Jonas draws the head. You can't peek.</div></div>
+    <div class="abs" style="top:96px;left:14px;right:14px;height:170px;border-radius:16px;background:repeating-linear-gradient(45deg,#e9e1cc,#e9e1cc 10px,#f3ecd9 10px,#f3ecd9 20px);display:flex;align-items:center;justify-content:center;flex-direction:column"><div style="font-size:26px">🙈</div><div class="tiny" style="color:#7a6a40;margin-top:4px">Jonas is drawing… <span class="dot"></span></div></div>
+    <div class="abs" style="top:266px;left:14px;right:14px;border-top:2px dashed #c9a640"></div>
+    <svg class="draw abs" style="top:270px;left:14px;background:#fff;border-radius:16px" width="252" height="200"><path d="M100 10 L 80 120 L 60 180 M 150 10 L 170 120 L 200 180" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <div class="abs" style="bottom:20px;left:14px;right:14px">
+      <div class="row" style="justify-content:space-between"><div class="row" style="gap:7px"><div class="sw" style="background:#222"></div><div class="sw" style="background:#e76f51"></div><div class="sw" style="background:#2a9d8f"></div><div class="sw lock" style="background:#9b5de5"></div></div><div class="pill" style="background:#222;color:#fff">0:23 ⏱</div></div>
+      <div class="pill" style="background:#ffbe0b;text-align:center;margin-top:10px;padding:11px">Reveal when both are done ✨</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 TURN-BASED GUESS -->
+<div class="item">
+  <div class="label"><b>3 · Turn-based guessing</b><span>One draws a secret word, the other guesses by voice or text. Timer ring, points. Very easy first date icebreaker.</span></div>
+  <div class="phone" style="background:#101828;color:#fff"><div class="notch"></div>
+    <div class="abs row" style="top:46px;left:16px;right:16px;justify-content:space-between">
+      <div class="row" style="gap:8px"><div class="avatar" style="background:linear-gradient(135deg,#7f5af0,#2cb67d)"></div><div class="tiny">Lea is guessing<br><span style="color:#2cb67d">● on call</span></div></div>
+      <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(#ffd166 0 70%, #2a3550 0);display:flex;align-items:center;justify-content:center"><div style="width:42px;height:42px;border-radius:50%;background:#101828;display:flex;align-items:center;justify-content:center;font-weight:700">42</div></div>
+    </div>
+    <div class="abs" style="top:110px;left:16px;right:16px;background:#1e2a44;border-radius:12px;padding:8px 12px;font-size:12px;display:flex;justify-content:space-between"><span>Your word: <b style="color:#ffd166">LIGHTHOUSE</b></span><span>You 3 · Lea 2</span></div>
+    <svg class="draw abs" style="top:156px;left:16px;background:#fff;border-radius:16px" width="248" height="290"><path d="M110 260 L 124 80 L 140 260 Z M 118 80 L 118 60 L 132 60 L 132 80 M 135 70 L 230 30 M 135 70 L 230 110" stroke="#101828" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>
+    <div class="abs" style="top:458px;left:16px;right:16px;font-size:12px"><div style="background:#2a3550;padding:7px 10px;border-radius:12px;display:inline-block">Lea: a rocket?? 🚀</div></div>
+    <div class="abs row" style="bottom:20px;left:16px;right:16px;gap:8px;justify-content:space-between"><div class="row" style="gap:7px"><div class="sw" style="background:#101828;border-color:#fff"></div><div class="sw" style="background:#ef476f"></div><div class="sw" style="background:#06d6a0"></div><div class="sw" style="background:#ffd166"></div></div><div class="pill" style="background:#2a3550">💡 Hint</div><div class="pill" style="background:#ef476f">Skip</div></div>
+  </div>
+</div>
+
+<!-- 4 VINYL DJ -->
+<div class="item">
+  <div class="label"><b>4 · The record (DJ first)</b><span>Canvas is a round vinyl that slowly spins. Music is the hero. Whoever holds the deck picks the next Spotify track.</span></div>
+  <div class="phone" style="background:#0d0d0d;color:#fff"><div class="notch"></div>
+    <div class="abs row" style="top:46px;left:16px;right:16px;justify-content:space-between"><span class="tiny" style="color:#aaa">with <b style="color:#fff">Noah</b> <span class="dot"></span></span><span class="pill" style="background:#1db954;color:#000">🎧 Noah is DJ</span></div>
+    <div class="abs" style="top:92px;left:20px;width:240px;height:240px;border-radius:50%;background:repeating-radial-gradient(circle,#1a1a1a 0 3px,#111 3px 6px);box-shadow:0 0 0 4px #222"></div>
+    <svg class="draw abs" style="top:112px;left:40px;border-radius:50%;background:#f4efe6" width="200" height="200"><path d="M40 120 Q 100 20 160 120 Q 100 180 40 120" stroke="#e63946" stroke-width="5" fill="none"/><circle cx="100" cy="100" r="8" fill="#0d0d0d"/></svg>
+    <div class="abs" style="top:350px;left:16px;right:16px;background:#181818;border-radius:14px;padding:12px">
+      <div class="row" style="gap:10px"><div style="width:44px;height:44px;border-radius:6px;background:linear-gradient(135deg,#ff6b6b,#4ecdc4)"></div><div style="flex:1"><div style="font-size:13px;font-weight:600">Nightcall</div><div class="tiny" style="color:#aaa">Kavinsky</div></div><span style="font-size:20px">⏯</span></div>
+      <div style="height:3px;background:#333;border-radius:2px;margin-top:10px"><div style="width:40%;height:3px;background:#1db954;border-radius:2px"></div></div>
+      <div class="tiny" style="color:#888;margin-top:8px">Up next (Mila's pick): Air – La femme d'argent</div>
+    </div>
+    <div class="abs row" style="bottom:20px;left:16px;right:16px;justify-content:space-between"><div class="row" style="gap:7px"><div class="sw" style="background:#e63946;border-color:#000"></div><div class="sw" style="background:#f1faee;border-color:#000"></div><div class="sw" style="background:#a8dadc;border-color:#000"></div><div class="sw lock" style="background:#ffd700;border-color:#000"></div></div><div class="row" style="gap:6px"><div class="btn" style="background:#222">💬</div><div class="btn" style="background:#1db954">🎙</div></div></div>
+  </div>
+</div>
+
+<!-- 5 MINIMAL RADIAL -->
+<div class="item">
+  <div class="label"><b>5 · Zero chrome + radial wheel</b><span>Nothing on screen but the art. Long-press opens a tool wheel. Voice waveform at the top proves the other person is there.</span></div>
+  <div class="phone" style="background:#f7f5f0"><div class="notch"></div>
+    <svg class="draw abs" style="top:0;left:0" width="280" height="610"><path d="M30 520 C 90 420, 60 330, 150 300 S 250 200, 210 110" stroke="#264653" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 200 q 20 -40 40 0 t 40 0 t 40 0" stroke="#e9c46a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    <div class="abs row" style="top:44px;left:50%;transform:translateX(-50%);gap:3px;background:#fff;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.08)"><div class="avatar" style="width:20px;height:20px;background:linear-gradient(135deg,#e76f51,#f4a261)"></div><span style="width:3px;height:8px;background:#2a9d8f;border-radius:2px"></span><span style="width:3px;height:14px;background:#2a9d8f;border-radius:2px"></span><span style="width:3px;height:6px;background:#2a9d8f;border-radius:2px"></span><span style="width:3px;height:12px;background:#2a9d8f;border-radius:2px"></span><span style="width:3px;height:9px;background:#2a9d8f;border-radius:2px"></span><span class="tiny" style="margin-left:6px;color:#555">Ines · 12:04</span></div>
+    <div class="abs" style="top:340px;left:70px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 30px rgba(0,0,0,.15)">
+      <div class="abs sw" style="top:8px;left:63px;background:#264653"></div><div class="abs sw" style="top:30px;left:110px;background:#2a9d8f"></div><div class="abs sw" style="top:75px;left:118px;background:#e9c46a"></div><div class="abs sw" style="top:115px;left:95px;background:#f4a261"></div><div class="abs sw" style="top:115px;left:30px;background:#e76f51"></div><div class="abs sw lock" style="top:75px;left:8px;background:linear-gradient(#f0f,#ff0)"></div><div class="abs" style="top:28px;left:14px;font-size:16px">⭐</div>
+      <div class="abs" style="top:58px;left:58px;width:34px;height:34px;border-radius:50%;background:#264653;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">✏️</div>
+    </div>
+    <div class="abs tiny" style="bottom:22px;left:0;right:0;text-align:center;color:#999">long-press anywhere for tools · swipe up for chat</div>
+  </div>
+</div>
+
+<!-- 6 CHAT HEAVY -->
+<div class="item">
+  <div class="label"><b>6 · Canvas + chat stack</b><span>Canvas on top, chat underneath, like a messenger where every chat has a shared doodle. Good for async (not both live).</span></div>
+  <div class="phone"><div class="notch"></div>
+    <div class="abs row" style="top:44px;left:14px;right:14px;justify-content:space-between"><div class="row" style="gap:8px"><span style="font-size:18px">‹</span><div class="avatar" style="width:28px;height:28px;background:linear-gradient(135deg,#06d6a0,#118ab2)"></div><b style="font-size:14px">Tom</b><span class="tiny" style="color:#888">was live 4m ago</span></div><span style="font-size:18px">📞</span></div>
+    <svg class="draw abs" style="top:84px;left:12px;background:#fdf6ec;border-radius:18px" width="256" height="250"><path d="M30 200 L 80 120 L 120 170 L 170 70 L 230 200" stroke="#118ab2" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="200" cy="50" r="18" fill="#ffd166"/></svg>
+    <div class="abs tiny" style="top:340px;left:0;right:0;text-align:center;color:#aaa">— canvas #3 · "mountains we'd hike" —</div>
+    <div class="abs" style="top:362px;left:14px;right:14px;font-size:12.5px;display:flex;flex-direction:column;gap:6px">
+      <div style="background:#f1f1f1;padding:7px 11px;border-radius:14px;align-self:flex-start;max-width:75%">your sun is way too happy 😂</div>
+      <div style="background:#118ab2;color:#fff;padding:7px 11px;border-radius:14px;align-self:flex-end;max-width:75%">it's a Hamburg sun. rare. must celebrate</div>
+      <div style="background:#f1f1f1;padding:7px 11px;border-radius:14px;align-self:flex-start;max-width:75%">ok come draw live, I'm online now</div>
+    </div>
+    <div class="abs row" style="bottom:18px;left:12px;right:12px;gap:8px"><div style="flex:1;border:1px solid #ddd;border-radius:999px;padding:9px 12px;font-size:12px;color:#aaa">Message…</div><div class="btn" style="background:#2ecc71;color:#fff;width:auto;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600">Go live ●</div></div>
+  </div>
+</div>
+
+<!-- 7 MIRROR -->
+<div class="item">
+  <div class="label"><b>7 · Mirror mode</b><span>Kaleidoscope: everything is mirrored, so even bad drawers make something beautiful together. You see both live cursors.</span></div>
+  <div class="phone" style="background:#14002b;color:#fff"><div class="notch"></div>
+    <div class="abs row" style="top:46px;left:16px;right:16px;justify-content:space-between"><span class="pill" style="background:#2a0a4a">✺ 6× mirror</span><span class="tiny">you + <b>Kai</b> <span class="dot"></span></span></div>
+    <svg class="draw abs" style="top:90px;left:10px" width="260" height="380">
+      <g stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M130 190 q 40 -80 90 -60" stroke="#ff4ecd"/><path d="M130 190 q -40 -80 -90 -60" stroke="#ff4ecd"/><path d="M130 190 q 40 80 90 60" stroke="#ff4ecd"/><path d="M130 190 q -40 80 -90 60" stroke="#ff4ecd"/>
+        <path d="M130 190 q 0 -120 30 -150" stroke="#00f5d4"/><path d="M130 190 q 0 -120 -30 -150" stroke="#00f5d4"/><path d="M130 190 q 0 120 30 150" stroke="#00f5d4"/><path d="M130 190 q 0 120 -30 150" stroke="#00f5d4"/>
+        <circle cx="130" cy="190" r="22" stroke="#fee440"/>
+      </g>
+      <circle cx="220" cy="130" r="6" fill="#ff4ecd"/><circle cx="160" cy="40" r="6" fill="#00f5d4"/>
+    </svg>
+    <div class="abs tiny" style="top:118px;left:232px;color:#ff4ecd">you</div><div class="abs tiny" style="top:122px;left:176px;color:#00f5d4">Kai</div>
+    <div class="abs" style="bottom:20px;left:16px;right:16px">
+      <div class="row" style="gap:6px;margin-bottom:12px;justify-content:center"><span class="pill" style="background:#2a0a4a">2×</span><span class="pill" style="background:#2a0a4a">4×</span><span class="pill" style="background:#9b5de5">6×</span><span class="pill lock" style="background:#2a0a4a">12×</span></div>
+      <div class="row" style="justify-content:space-between"><div class="row" style="gap:7px"><div class="sw" style="background:#ff4ecd;border-color:#14002b"></div><div class="sw" style="background:#00f5d4;border-color:#14002b"></div><div class="sw" style="background:#fee440;border-color:#14002b"></div><div class="sw lock" style="background:linear-gradient(#ff4ecd,#00f5d4);border-color:#14002b"></div></div><div class="row" style="gap:6px"><div class="btn" style="background:#2a0a4a">♫</div><div class="btn" style="background:#9b5de5">🎙</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8 PROMPT CARDS + SPARK -->
+<div class="item">
+  <div class="label"><b>8 · Prompt cards + spark meter</b><span>Each round deals a personal prompt card. Drawing together fills a spark meter. Full meter unlocks the next level (photo, voice, date idea).</span></div>
+  <div class="phone" style="background:#fff0f3"><div class="notch"></div>
+    <div class="abs" style="top:44px;left:16px;right:16px"><div class="row" style="justify-content:space-between;font-size:12px"><b>You & Sara <span class="dot"></span></b><span>Level 2 → 🎙 voice</span></div>
+      <div style="height:10px;background:#ffd6de;border-radius:6px;margin-top:6px"><div style="width:68%;height:10px;border-radius:6px;background:linear-gradient(90deg,#ff758f,#ff4d6d)"></div></div></div>
+    <div class="abs" style="top:92px;left:30px;right:30px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px rgba(255,77,109,.18);transform:rotate(-2deg);text-align:center"><div class="tiny" style="color:#ff4d6d;font-weight:700;letter-spacing:1px">CARD 3 / 5</div><div style="font-size:15px;font-weight:600;margin-top:4px">Draw your perfect Sunday in Hamburg</div></div>
+    <svg class="draw abs" style="top:180px;left:14px;background:#fff;border-radius:18px" width="252" height="300"><path d="M20 240 Q 126 210 232 240" stroke="#4361ee" stroke-width="4" fill="none"/><path d="M90 230 L 100 150 L 150 150 L 160 230" stroke="#333" stroke-width="3" fill="none"/><circle cx="70" cy="70" r="20" stroke="#ffbe0b" stroke-width="4" fill="none"/><text x="140" y="110" font-size="28">☕️</text></svg>
+    <div class="abs" style="top:430px;left:180px;font-size:26px;transform:rotate(12deg)">💖</div>
+    <div class="abs row" style="bottom:20px;left:14px;right:14px;justify-content:space-between"><div class="row" style="gap:7px"><div class="sw" style="background:#333"></div><div class="sw" style="background:#4361ee"></div><div class="sw" style="background:#ffbe0b"></div><div class="sw" style="background:#ff4d6d"></div></div><div class="row" style="gap:5px;font-size:20px"><span>☕️</span><span>🌊</span><span class="lock">⚓️</span><span class="lock">🎡</span></div></div>
+  </div>
+</div>
+
+<!-- 9 ZINE / COLLAGE -->
+<div class="item">
+  <div class="label"><b>9 · Zine / collage studio</b><span>Paper texture, washi tape, rubber stamps. Feels like an art-school sketchbook. Stamp drawer is the shop window for paid packs.</span></div>
+  <div class="phone" style="background:#e8e0d0"><div class="notch"></div>
+    <div class="abs" style="top:44px;left:14px;right:14px;font-family:Georgia,serif;font-style:italic;font-size:15px;display:flex;justify-content:space-between"><span>sketchbook w/ Lou</span><span class="tiny" style="font-style:normal">● live</span></div>
+    <div class="abs" style="top:78px;left:14px;width:252px;height:330px;background:#fbf8f1;box-shadow:2px 3px 0 #c9bfa8;transform:rotate(-1deg)"></div>
+    <div class="abs" style="top:70px;left:100px;width:80px;height:20px;background:rgba(255,190,11,.55);transform:rotate(-4deg)"></div>
+    <svg class="draw abs" style="top:90px;left:20px" width="240" height="310"><path d="M40 250 C 60 120, 180 120, 200 250" stroke="#d62828" stroke-width="3" fill="none" stroke-dasharray="1 0"/><text x="70" y="120" font-size="40">🐟</text><text x="140" y="200" font-size="30" transform="rotate(15 150 190)">⭐</text><rect x="30" y="30" width="70" height="50" fill="none" stroke="#003049" stroke-width="2" stroke-dasharray="4 3"/></svg>
+    <div class="abs" style="bottom:0;left:0;right:0;background:#3d3a35;color:#fff;padding:12px 14px 22px;border-radius:22px 22px 0 0">
+      <div class="row" style="justify-content:space-between;font-size:12px;margin-bottom:10px"><b>Stamps</b><span style="color:#ffbe0b">Harbour pack · 2,99 €</span></div>
+      <div class="row" style="gap:10px;font-size:24px"><span>🐟</span><span>⭐</span><span>🌙</span><span class="lock">⚓️</span><span class="lock">🦀</span><span class="lock">🚢</span></div>
+      <div class="row" style="gap:7px;margin-top:10px"><div class="sw" style="background:#d62828;border-color:#3d3a35"></div><div class="sw" style="background:#003049;border-color:#3d3a35"></div><div class="sw" style="background:#fcbf49;border-color:#3d3a35"></div><span class="tiny" style="margin-left:auto">✂︎ tape · ✎ pen · ⌫</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 BLIND REVEAL -->
+<div class="item">
+  <div class="label"><b>10 · Blind reveal</b><span>Their one photo sits behind the canvas, blurred. The more you draw together, the clearer it gets. Strongest link between "fun" and "dating".</span></div>
+  <div class="phone" style="background:#000;color:#fff"><div class="notch"></div>
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 40% 35%,#e0a070,#7a4a3a 45%,#203040 80%);filter:blur(14px);transform:scale(1.2)"></div>
+    <div class="abs" style="inset:0;background:rgba(0,0,0,.25)"></div>
+    <div class="abs row" style="top:46px;left:16px;right:16px;justify-content:space-between"><div><div style="font-weight:700;font-size:15px">??? , 27</div><div class="tiny" style="color:#cfc">● live · illustrator</div></div><div class="pill" style="background:rgba(255,255,255,.18);backdrop-filter:blur(6px)">🎙 03:12</div></div>
+    <div class="abs" style="top:96px;left:16px;right:16px"><div class="row tiny" style="justify-content:space-between;margin-bottom:4px"><span>photo revealed</span><b>38%</b></div><div style="height:6px;background:rgba(255,255,255,.2);border-radius:4px"><div style="width:38%;height:6px;background:#fff;border-radius:4px"></div></div></div>
+    <svg class="draw abs" style="top:130px;left:0" width="280" height="360"><path d="M60 170 C 100 300, 180 300, 220 170" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 80 l 20 20 m 0 -20 l -20 20 M 180 80 l 20 20 m 0 -20 l -20 20" stroke="#ffe066" stroke-width="4"/></svg>
+    <div class="abs" style="bottom:20px;left:16px;right:16px">
+      <div class="tiny" style="text-align:center;color:#ddd;margin-bottom:10px">draw 2 more min together to reveal 50%</div>
+      <div class="row" style="justify-content:space-between"><div class="row" style="gap:7px"><div class="sw" style="background:#fff;border-color:#000"></div><div class="sw" style="background:#ffe066;border-color:#000"></div><div class="sw" style="background:#ff6b6b;border-color:#000"></div><div class="sw lock" style="background:#7bdff2;border-color:#000"></div></div><div class="row" style="gap:6px"><div class="btn" style="background:rgba(255,255,255,.18)">♫</div><div class="btn" style="background:rgba(255,255,255,.18)">💬</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<p class="hint">Tip: you can mix them. For example 1 as the base layout, with 10 (reveal) and 8 (prompt cards) as the game layer.</p>
+
+<script>
+  // Make every canvas drawable for a feel test.
+  document.querySelectorAll('svg.draw').forEach(svg => {
+    let path = null;
+    const pt = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    svg.addEventListener('pointerdown', e => {
+      svg.setPointerCapture(e.pointerId);
+      const [x, y] = pt(e);
+      path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const dark = getComputedStyle(svg.closest('.phone')).backgroundColor.match(/\d+/g).slice(0,3).reduce((a,b)=>a+ +b,0) < 200 && !svg.style.background;
+      path.setAttribute('stroke', dark ? '#fff' : '#111');
+      path.setAttribute('stroke-width', 4); path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
+      path.setAttribute('d', `M${x} ${y}`);
+      svg.appendChild(path);
+    });
+    svg.addEventListener('pointermove', e => { if (!path) return; const [x, y] = pt(e); path.setAttribute('d', path.getAttribute('d') + ` L${x} ${y}`); });
+    ['pointerup','pointercancel'].forEach(ev => svg.addEventListener(ev, () => path = null));
+  });
+</script>
+</body>
+</html>

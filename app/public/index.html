@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#161412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="scribble">
+<meta property="og:title" content="Come draw with me ✏️">
+<meta property="og:description" content="Two pencils, one canvas, live. A dating app prototype from Hamburg.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/stickers/pencil.png">
+<link rel="icon" href="assets/stickers/pencil.png">
+<title>scribble · draw together</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough-a"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough-b"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough-c"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+</svg>
+
+<!-- ============ 1 · who are you ============ -->
+<section class="screen on" id="sJoin">
+  <div class="pad-top"></div>
+  <svg class="prog" width="270" height="28"></svg>
+  <h1 class="hand">Hey pencil.<br>Who's drawing?</h1>
+  <div class="field"><input id="nameIn" maxlength="20" placeholder="your first name" autocomplete="given-name" enterkeyhint="next"></div>
+  <div class="lbl">Your Kiez</div>
+  <div class="pills" id="kiezPills"></div>
+  <div class="lbl">Pick your paper</div>
+  <div class="papers" id="papers"></div>
+  <div class="grow"></div>
+  <button class="cta off" id="joinNext">Next →</button>
+  <div class="fine">A prototype for testing with friends. Nothing is stored on the server.</div>
+</section>
+
+<!-- ============ 2 · self portrait ============ -->
+<section class="screen" id="sPortrait">
+  <div class="pad-top"></div>
+  <svg class="prog" width="270" height="28"></svg>
+  <div class="row"><h1 class="hand">Draw yourself.<br>15 seconds.</h1><div class="timer" id="ptimer"><span id="pnum">15</span></div></div>
+  <div class="sub">The worse, the better. People see this instead of a photo.</div>
+  <div class="frame" id="pframe"><svg class="padsvg" id="ppad" viewBox="0 0 250 250"></svg></div>
+  <div class="swatches" id="pcolors"></div>
+  <div class="grow"></div>
+  <button class="cta" id="pNext">Skip →</button>
+</section>
+
+<!-- ============ 3 · ready / doodle while matching ============ -->
+<section class="screen" id="sMatch">
+  <div class="pad-top"></div>
+  <svg class="prog loop" width="270" height="28"></svg>
+  <h1 class="hand" id="mTitle">Doodle what's on your mind</h1>
+  <div class="sub" id="mSub">Whoever you match with sees it first. Then it's gone.</div>
+  <div class="mbox">
+    <svg class="padsvg" id="mpad" viewBox="0 0 300 400">
+      <g id="hintG"><path id="hintLine" stroke="#c9bfa8" stroke-width="4" fill="none" stroke-linecap="round"/><g id="hintPen"><rect x="-26" y="-4" width="20" height="8" fill="#f2b134" stroke="#2b2622" stroke-width="1.2"/><rect x="-30" y="-4" width="4" height="8" fill="#e88a9a"/><path d="M-6 -4 L4 0 L-6 4 Z" fill="#e8c9a0" stroke="#2b2622" stroke-width="1.2"/><path d="M0 -1.5 L4 0 L0 1.5 Z" fill="#2b2622"/></g><text x="150" y="300" text-anchor="middle" font-size="14" fill="#a89a85" class="hand">doodle time</text></g>
+    </svg>
+    <div class="looking"><i class="spin"></i><span id="lookTxt">looking for a pencil…</span></div>
+  </div>
+  <div class="online" id="online"></div>
+  <button class="cta light" id="inviteBtn">Invite a friend to this canvas</button>
+  <div class="fine" id="inviteHint">Nobody around? Send the link. You'll land on one canvas together.</div>
+</section>
+
+<!-- ============ 4 · the canvas ============ -->
+<section class="screen" id="sDraw">
+  <div class="paper" id="paper"></div>
+  <svg id="canvas" viewBox="0 0 1000 1800" preserveAspectRatio="xMidYMid slice"><g id="strokes"></g><g id="surprise"></g></svg>
+  <div class="cursor" id="cursor"><i></i><span id="curName"></span></div>
+
+  <div class="top">
+    <button class="who" id="whoBtn"><span class="av" id="pAv"></span><span><b id="pName">…</b><small id="pKiez"></small></span></button>
+    <div class="rt"><span class="timer2" id="timer">00:00</span><button class="xbtn" id="xBtn" aria-label="Leave the canvas">✕</button></div>
+  </div>
+
+  <button class="prompt" id="prompt"><small id="promptN">PROMPT</small><span id="promptTxt"></span><em>tap for next</em></button>
+
+  <div class="side">
+    <button id="undo"><img src="assets/icons/undo.svg" alt="">Undo</button>
+    <hr>
+    <button id="stkBtn"><img class="stkicon" src="assets/stickers/tropical_fish.png" alt="">Stickers</button>
+  </div>
+
+  <div class="lastrow hidden" id="lastRow"><span class="av mini" id="lastAv"></span><button class="bubble" id="lastBubble"><span id="lastTxt"></span></button><span class="more" id="more"></span></div>
+
+  <div class="tools" id="tools"></div>
+
+  <!-- chat over the canvas -->
+  <div class="chat" id="chat">
+    <div class="chatlist" id="chatList"></div>
+    <div class="typing" id="typing"></div>
+    <form class="chatin" id="chatForm"><input id="chatIn" maxlength="300" placeholder="say something…" autocomplete="off" enterkeyhint="send"><button>↑</button></form>
+    <button class="chatclose" id="chatClose">back to drawing</button>
+  </div>
+
+  <!-- sticker drawer -->
+  <div class="sheet" id="stkSheet"><div class="sh"><b class="hand">Stickers</b><button class="close" data-close>✕</button></div><div class="stgrid" id="stgrid"></div><div class="fine">More packs (Hamburg, Kiez Nights, Love Letters) come with the paid version.</div></div>
+
+  <!-- profile sheet -->
+  <div class="sheet" id="profSheet">
+    <div class="sh"><b class="hand" id="profName"></b><button class="close" data-close>✕</button></div>
+    <div class="profrow"><div class="bigav" id="profAv"></div><div><div class="hand" style="font-size:16px" id="profKiez"></div><div class="fine" style="text-align:left">Their 15-second self-portrait</div></div></div>
+    <button class="act" id="aLeave">✏️ Put the pen down</button>
+    <button class="act red" id="aBlock">🚫 Leave &amp; block</button>
+    <button class="act red" id="aReport">⚠️ Report</button>
+    <div class="reasons" id="reasons">
+      <label><input type="radio" name="rs" value="drawing">Inappropriate drawing</label>
+      <label><input type="radio" name="rs" value="chat">Rude or creepy messages</label>
+      <label><input type="radio" name="rs" value="fake">Fake or a bot</label>
+      <label><input type="radio" name="rs" value="other">Something else</label>
+      <button class="cta" id="rSend">Report and leave</button>
+    </div>
+  </div>
+
+  <!-- leave confirm -->
+  <div class="leave" id="leave"><div class="hand" style="font-size:19px">Put the pen down?</div><div class="sub">The canvas is saved on your phone.</div><div class="two"><button class="cta" id="lvYes">Pen down</button><button class="cta ghost" id="lvNo">Keep drawing</button></div></div>
+
+  <!-- ended -->
+  <div class="ended" id="ended">
+    <div class="hand" style="font-size:24px" id="endTitle">Pen down ✏️</div>
+    <div class="sub" id="endSub"></div>
+    <button class="tlbtn" id="tlOpen"><span class="tlmini"></span><span><b>Share the timelapse</b><small>Story, TikTok, WhatsApp</small></span><span>›</span></button>
+    <div class="hand" style="font-size:18px;margin:4px 0 10px" id="againQ">Draw again?</div>
+    <div class="two"><button class="cta" id="again">Draw again 💘</button><button class="cta ghost" id="letbe">Let it be</button></div>
+    <div class="fine" id="againNote">They only find out if you both say yes.</div>
+  </div>
+
+  <!-- timelapse -->
+  <div class="tl" id="tl">
+    <div class="tlcard" id="tlcard">
+      <div class="tltop hand" id="tlTop"></div>
+      <svg class="tlsvg" id="tlsvg"><g class="tlg"></g></svg>
+      <div class="tlfoot"><div><b class="hand">scribble.</b><small>draw with someone in Hamburg</small><small id="tlUrl"></small></div><svg class="qr" id="qr"></svg></div>
+    </div>
+    <div class="tlshare"><button id="tlShare"><img src="assets/icons/share.svg" alt="">Share</button><button id="tlSave"><img src="assets/icons/download.svg" alt="">Save</button><button id="tlReplay">↻<span>Replay</span></button></div>
+    <button class="tlclose" id="tlClose">Done</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="conn" id="conn">reconnecting…</div>
+
+<script src="app.js"></script>
+</body>
+</html>

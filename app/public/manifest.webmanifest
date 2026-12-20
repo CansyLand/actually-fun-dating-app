@@ -1,0 +1,9 @@
+{
+  "name": "scribble · draw together",
+  "short_name": "scribble",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#161412",
+  "theme_color": "#161412",
+  "icons": [{ "src": "assets/stickers/pencil.png", "sizes": "256x256", "type": "image/png" }]
+}
