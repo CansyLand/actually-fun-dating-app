@@ -122,7 +122,13 @@ function avatar(box, person) {
 let ws, myId = null, state = 'idle', wantLook = false;
 function connect() {
   ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
-  ws.onopen = () => { $('conn').classList.remove('on'); if (wantLook) { sendJoin(); look(); } };
+  ws.onopen = () => {
+    $('conn').classList.remove('on');
+    if (!wantLook) return;
+    sendJoin();
+    if (state === 'ended') againLost('The connection dropped, so this canvas is closed.');
+    else if (state !== 'drawing') look();
+  };
   ws.onclose = () => {
     $('conn').classList.add('on');
     if (state === 'drawing') partnerLeft('gone');
@@ -274,14 +280,37 @@ function ended(by) {
   $('endTitle').textContent = by === 'me' ? 'Pen down ✏️' : by === 'gone' ? `${partner?.name || 'They'} got disconnected` : `${partner?.name || 'They'} put the pen down`;
   $('endSub').textContent = `You drew together for ${mins} min.`;
   $('againQ').textContent = `Draw with ${partner?.name || 'them'} again?`;
-  $('again').classList.toggle('hidden', by === 'gone'); $('againNote').textContent = by === 'gone' ? '' : 'They only find out if you both say yes.';
-  $('again').classList.remove('off'); $('ended').classList.add('open');
+  clearTimeout(againT);
+  $('again').textContent = 'Draw again 💘'; $('again').classList.remove('off', 'hidden');
+  $('letbe').textContent = 'Let it be'; $('letbe').classList.add('ghost');
+  $('againNote').textContent = 'They only find out if you both say yes.';
+  $('ended').classList.add('open');
+  if (by === 'gone') againLost(`${partner?.name || 'They'} got disconnected.`);
   saveToSketchbook();
 }
 function partnerLeft(reason) { if (state === 'drawing') ended(reason === 'gone' ? 'gone' : 'them'); }
-$('again').onclick = () => { send({ t: 'again' }); $('again').classList.add('off'); $('againNote').textContent = 'Asked. Fingers crossed 🤞'; };
-$('letbe').onclick = () => backToMatching();
+let againT = null;
+$('again').onclick = () => {
+  send({ t: 'again' });
+  $('again').classList.add('off'); $('again').innerHTML = '<span class="dots">Waiting</span>';
+  $('againNote').textContent = `Asked ${partner?.name || 'them'}. Fingers crossed 🤞`;
+  $('letbe').textContent = 'Stop waiting';
+  clearTimeout(againT);
+  againT = setTimeout(() => againLost(`${partner?.name || 'They'} didn't answer this time.`), 45000);
+};
+$('letbe').onclick = () => { send({ t: 'letbe' }); backToMatching(); };
+// the canvas can't be continued: hide "draw again", leave one clear way forward
+function againLost(why) {
+  clearTimeout(againT);
+  if (!$('ended').classList.contains('open')) return;
+  $('again').classList.add('hidden');
+  $('againQ').textContent = why;
+  $('againNote').textContent = '';
+  $('letbe').textContent = 'Find someone new →';
+  $('letbe').classList.remove('ghost');
+}
 function backToMatching() {
+  clearTimeout(againT);
   $('ended').classList.remove('open'); $('tl').classList.remove('open');
   doodle = []; $('mpad').querySelectorAll('path').forEach(p => { if (!p.closest('#hintG')) p.remove(); });
   $('mTitle').textContent = "Doodle what's on your mind"; $('lookTxt').textContent = 'looking for a pencil…';
@@ -335,7 +364,8 @@ function handle(m) {
     case 'chat': addMsg('them', String(m.text || '').slice(0, 300)); $('typing').textContent = ''; break;
     case 'typing': $('typing').textContent = `${partner?.name} is typing…`; clearTimeout(handle.ty); handle.ty = setTimeout(() => $('typing').textContent = '', 2500); break;
     case 'ended': partnerLeft(m.reason); break;
-    case 'again-asked': if (state === 'ended') $('againNote').textContent = `${partner?.name} wants to draw again! 💘`; break;
+    case 'again-asked': if (state === 'ended' && !$('again').classList.contains('off')) $('againNote').textContent = `${partner?.name} wants to draw again! 💘`; break;
+    case 'again-no': if (state === 'ended') againLost(`${partner?.name || 'They'} let it be. No worries.`); break;
   }
 }
 

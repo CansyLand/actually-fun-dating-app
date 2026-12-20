@@ -135,10 +135,15 @@ h1 { font-weight: 700; font-size: 28px; line-height: 1.12; margin: 14px 0 6px; }
 .reasons label { display: flex; gap: 10px; padding: 9px 4px; font-size: 14px; }
 .reasons .cta { margin-top: 10px; }
 
-.leave, .ended { position: absolute; left: 14px; right: 14px; z-index: 40; background: #1c1a18; border-radius: 22px; padding: 18px; display: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.leave { position: absolute; left: 14px; right: 14px; z-index: 40; background: #1c1a18; border-radius: 22px; padding: 18px; display: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
 .leave { top: calc(60px + env(safe-area-inset-top)); }
-.ended { top: 50%; transform: translateY(-50%); border: 2px solid #f4ecdc; text-align: center; }
-.leave.open, .ended.open { display: block; animation: in .25s ease-out; }
+/* pen-down: a real modal layer, so no tap can fall through to the canvas */
+.ended { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10,9,8,.55); }
+.endcard { width: 100%; max-width: 420px; background: #1c1a18; border: 2px solid #f4ecdc; border-radius: 22px; padding: 18px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,.45); animation: in .25s ease-out; }
+.leave.open { display: block; animation: in .25s ease-out; }
+.ended.open { display: flex; }
+.cta .dots::after { content: "…"; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 1.2em; text-align: left; clip-path: inset(0 100% 0 0); }
+@keyframes dots { to { clip-path: inset(0 -10% 0 0); } }
 .leave .sub, .ended .sub { margin: 4px 0 14px; }
 .two { display: flex; gap: 8px; }
 .two .cta { padding: 12px; font-size: 14px; }

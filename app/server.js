@@ -99,6 +99,13 @@ function tryMatch(c) {
   if (!waiting.includes(c.id)) waiting.push(c.id);
 }
 
+// someone on the pen-down card moved on: their old partner stops waiting for "draw again"
+function moveOn(c) {
+  const o = c.partner ? clients.get(c.partner) : null;
+  if (o && o.state === 'ended' && o.partner === c.id) send(o, { t: 'again-no' });
+  c.again = false; c.partner = null;
+}
+
 function endSession(c, reason) {
   const p = partnerOf(c);
   if (p) { send(p, { t: 'ended', reason, by: c.name }); p.state = 'ended'; p.partner = c.id; }
@@ -134,6 +141,7 @@ wss.on('connection', ws => {
       case 'look': { // start looking for a match, with the doodle drawn so far
         if (!c.name) return;
         c.doodle = okArr(m.doodle);
+        if (c.state === 'ended') moveOn(c);
         c.state = 'waiting'; c.partner = null;
         tryMatch(c);
         if (c.state === 'waiting') send(c, { t: 'waiting', n: onlineCount() });
@@ -160,14 +168,15 @@ wss.on('connection', ws => {
         if (c.state === 'drawing') endSession(c, 'pen');
         break;
       }
+      case 'letbe': { if (c.state === 'ended') moveOn(c); break; }
       case 'again': {
         c.again = true;
         const o = clients.get(c.partner);
         if (o && o.again && o.state === 'ended' && c.state === 'ended') {
           o.left = o.left.filter(x => x !== c.id); c.left = c.left.filter(x => x !== o.id);
           o.doodle = c.doodle = []; pair(o, c);
-        } else send(c, { t: 'again-wait' });
-        if (o) send(o, { t: 'again-asked', by: c.name });
+        } else if (!o || o.state !== 'ended' || o.partner !== c.id) send(c, { t: 'again-no' });
+        else { send(c, { t: 'again-wait' }); send(o, { t: 'again-asked', by: c.name }); }
         break;
       }
     }
@@ -175,6 +184,7 @@ wss.on('connection', ws => {
 
   ws.on('close', () => {
     if (c.state === 'drawing') endSession(c, 'gone');
+    else if (c.state === 'ended') moveOn(c);
     waiting = waiting.filter(id => id !== c.id);
     clients.delete(c.id);
     broadcastOnline();
